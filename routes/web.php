@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
+use App\Models\Zone;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -17,13 +19,10 @@ use Inertia\Inertia;
 */
 
 Route::get('/', function () {
-  return Inertia::render('Welcome', [
-    'canLogin' => Route::has('login'),
-    'canRegister' => Route::has('register'),
-    'phpVersion' => phpversion(),
-    'laravelVersion' => Application::VERSION
-  ]);
+  return Inertia::render('Main', ['zones' => Zone::all()]);
 });
+
+Route::apiResource('/reports', ReportController::class)->names('reports');
 
 Route::get('/dashboard', function () {
   return Inertia::render('Dashboard');

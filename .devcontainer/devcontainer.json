@@ -1,30 +1,30 @@
 // https://aka.ms/devcontainer.json
 {
-  "name": "Laravel development",
-  "dockerComposeFile": [
-    "../docker-compose.yml"
-  ],
-  "service": "laravel.test",
-  "workspaceFolder": "/var/www/html",
-  "customizations": {
-    "vscode": {
-      "extensions": [
-		"mikestead.dotenv",
-		"amiralizadeh9480.laravel-extra-intellisense",
-		"ryannaddy.laravel-artisan",
-		"onecentlin.laravel5-snippets",
-		"onecentlin.laravel-blade",
-		"bmewburn.vscode-intelephense-client",
-		"EditorConfig.EditorConfig",
-		"esbenp.prettier-vscode",
-		"bradlc.vscode-tailwindcss"
+	"name": "Laravel development",
+	"dockerComposeFile": [
+		"../docker-compose.yml"
 	],
-      "settings": {}
-    }
-  },
-  "remoteUser": "sail",
-  "postCreateCommand": "chown -R 1000:1000 /var/www/html"
-  // "forwardPorts": [],
-  // "runServices": [],
-  // "shutdownAction": "none",
+	"service": "laravel.test",
+	"workspaceFolder": "/var/www/html",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"mikestead.dotenv",
+				"amiralizadeh9480.laravel-extra-intellisense",
+				"ryannaddy.laravel-artisan",
+				"onecentlin.laravel5-snippets",
+				"onecentlin.laravel-blade",
+				"bmewburn.vscode-intelephense-client",
+				"EditorConfig.EditorConfig",
+				"esbenp.prettier-vscode",
+				"bradlc.vscode-tailwindcss"
+			],
+			"settings": {}
+		}
+	},
+	"remoteUser": "sail",
+	"postCreateCommand": "chown -R 1000:1000 /var/www/html"
+	// "forwardPorts": [],
+	// "runServices": [],
+	// "shutdownAction": "none",
 }
