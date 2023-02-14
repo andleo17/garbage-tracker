@@ -8,7 +8,7 @@ interface NavLinkProps {
 
 export default function NavLink({
   href,
-  active,
+  active = true,
   children,
 }: PropsWithChildren<NavLinkProps>) {
   return (

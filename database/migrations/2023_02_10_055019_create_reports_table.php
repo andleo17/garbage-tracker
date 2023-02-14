@@ -18,6 +18,7 @@ return new class extends Migration
       $table->point('location');
       $table->text('description');
       $table->json('image_paths');
+      $table->boolean('is_important')->default(false);
       $table->boolean('state')->default(true);
       $table->timestamps();
       $table->softDeletes();

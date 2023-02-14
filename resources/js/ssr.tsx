@@ -1,10 +1,10 @@
 import ReactDOMServer from "react-dom/server";
 import { createInertiaApp } from "@inertiajs/react";
-import createServer from "@inertiajs/server";
+import createServer from "@inertiajs/react/server";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 import ZiggyRoute from "ziggy-js";
 
-const appName = "Laravel";
+const appName = process.env.APP_NAME || "Laravel";
 
 createServer((page) => {
   return createInertiaApp({

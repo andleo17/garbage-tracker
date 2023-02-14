@@ -19,10 +19,12 @@ use Inertia\Inertia;
 */
 
 Route::get('/', function () {
+  $zones = Zone::all();
+  if ($zones->count() == 0) return Inertia::render('AppNotReady');
   return Inertia::render('Main', ['zones' => Zone::all()]);
 });
 
-Route::apiResource('/reports', ReportController::class)->names('reports');
+Route::apiResource('reports', ReportController::class)->names('reports');
 
 Route::get('/dashboard', function () {
   return Inertia::render('Dashboard');
