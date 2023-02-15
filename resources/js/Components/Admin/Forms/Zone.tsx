@@ -1,3 +1,4 @@
+import Area from "@/Components/Maps/Area";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import { router, useForm } from "@inertiajs/react";
@@ -10,32 +11,32 @@ interface ZoneFormProps {
 
 function ZoneForm({ zone }: ZoneFormProps) {
   const { data, setData, post, processing, errors } = useForm({
-    name: zone?.name,
-    area: zone?.area,
+    name: zone?.name || "",
+    area: zone?.area || [],
     state: zone?.state || true,
   });
 
+  function setPolygonData(polygon: google.maps.Polygon) {
+    const polygonPoints = polygon
+      .getPath()
+      .getArray()
+      .map((p: any) => ({ lat: p.lat(), lng: p.lng() }));
+
+    polygonPoints.push(polygonPoints[0]);
+
+    console.log(polygonPoints);
+
+    setData("area", polygonPoints);
+  }
+
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    console.log(data);
-    post(route("admin.zones.store"), {
-      onSuccess() {
-        router.visit(route("admin.zones.index"));
-      },
-    });
+    post(route("admin.zones.store"));
   };
 
   const handlePolygonComplete = (e: any) => {
     if (e.type === "polygon") {
-      const polygon = e.overlay;
-
-      setData(
-        "area",
-        polygon
-          .getPath()
-          .getArray()
-          .map((p: any) => ({ lat: p.lat(), lng: p.lng() }))
-      );
+      setPolygonData(e.overlay);
     }
   };
 
@@ -70,11 +71,20 @@ function ZoneForm({ zone }: ZoneFormProps) {
               mapTypeControl={false}
               className="h-[500px]"
             >
-              <DrawManager
-                drawingMode={OverlayType.POLYGON}
-                drawingControl={false}
-                eventHandler={handlePolygonComplete}
-              />
+              {zone?.area ? (
+                <Area
+                  paths={zone.area}
+                  editable
+                  draggable
+                  onChange={setPolygonData}
+                />
+              ) : (
+                <DrawManager
+                  drawingMode={OverlayType.POLYGON}
+                  drawingControl={false}
+                  eventHandler={handlePolygonComplete}
+                />
+              )}
             </Map>
           </MapWrapper>
         </div>

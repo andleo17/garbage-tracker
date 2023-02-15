@@ -1,6 +1,10 @@
-import { FC, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-const Area: FC<google.maps.PolygonOptions> = (options) => {
+interface AreaProps extends google.maps.PolygonOptions {
+  onChange?: Function;
+}
+
+function Area({ onChange, ...options }: AreaProps): JSX.Element {
   const [area, setArea] = useState<google.maps.Polygon>();
 
   useEffect(() => {
@@ -18,10 +22,14 @@ const Area: FC<google.maps.PolygonOptions> = (options) => {
   useEffect(() => {
     if (area && options.paths) {
       area.setOptions(options);
+      if (onChange) {
+        area.addListener("dragend", onChange);
+        area.addListener("bounds_changed", onChange);
+      }
     }
   }, [area, options]);
 
   return null;
-};
+}
 
 export default Area;

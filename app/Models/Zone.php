@@ -13,9 +13,21 @@ class Zone extends Model
   use SoftDeletes;
   use SpatialTrait;
 
-  protected $fillable = ['name', 'area'];
+  protected $fillable = ['name', 'area', 'state'];
 
   protected $spatialFields = [
     'area'
   ];
+
+  public function getAreaAttribute($value)
+  {
+    $coordinates = [];
+    $pointCoordinates = $value->jsonSerialize()->getCoordinates()[0];
+
+    foreach ($pointCoordinates as $point) {
+      array_push($coordinates, ['lat' => $point[1], 'lng' => $point[0]]);
+    }
+
+    return $coordinates;
+  }
 }

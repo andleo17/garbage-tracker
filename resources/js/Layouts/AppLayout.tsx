@@ -33,18 +33,23 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                 </span>
               </Dropdown.Header>
               <Dropdown.Item icon={DriverIcon}>
-                <Link href="/driver" className="ml-2">
+                <Link href="/driver" className="ml-2 w-full">
                   Conductor
                 </Link>
               </Dropdown.Item>
-              <Dropdown.Item icon={AdminIcon}>
-                <Link href="/admin" className="ml-2">
+              <Dropdown.Item icon={AdminIcon} className="p-0">
+                <Link href={route("admin.dashboard")} className="ml-2 w-full">
                   Admin
                 </Link>
               </Dropdown.Item>
               <Dropdown.Divider />
               <Dropdown.Item>
-                <Link href={route("logout")} method={Method.POST} as="button">
+                <Link
+                  href={route("logout")}
+                  method={Method.POST}
+                  as="button"
+                  className="w-full text-start"
+                >
                   Cerrar sesión
                 </Link>
               </Dropdown.Item>

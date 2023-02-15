@@ -14,7 +14,7 @@ interface LoginProps {
 
 export default function Login({ status, canResetPassword }: LoginProps) {
   const { data, setData, post, processing, errors, reset } = useForm({
-    email: "",
+    dni: "",
     password: "",
     remember: "",
   });
@@ -29,7 +29,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     event
   ) => {
     setData(
-      event.target.name as "email" | "password" | "remember",
+      event.target.name as "dni" | "password" | "remember",
       event.target.type === "checkbox"
         ? event.target.checked
           ? "true"
@@ -54,20 +54,20 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
       <form onSubmit={submit}>
         <div>
-          <InputLabel forInput="email" value="Email" />
+          <InputLabel forInput="dni" value="DNI" />
 
           <TextInput
-            id="email"
-            type="email"
-            name="email"
-            value={data.email}
+            id="dni"
+            type="text"
+            name="dni"
+            value={data.dni}
             className="mt-1 block w-full"
             autoComplete="username"
             isFocused={true}
             handleChange={onHandleChange}
           />
 
-          <InputError message={errors.email} className="mt-2" />
+          <InputError message={errors.dni} className="mt-2" />
         </div>
 
         <div className="mt-4">
@@ -94,7 +94,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
               handleChange={onHandleChange}
             />
             <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">
-              Remember me
+              Recuérdame
             </span>
           </label>
         </div>
@@ -105,12 +105,12 @@ export default function Login({ status, canResetPassword }: LoginProps) {
               href={route("password.request")}
               className="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
             >
-              Forgot your password?
+              ¿Olvidaste tu contraseña?
             </Link>
           )}
 
           <PrimaryButton className="ml-4" processing={processing}>
-            Log in
+            Ingresar
           </PrimaryButton>
         </div>
       </form>

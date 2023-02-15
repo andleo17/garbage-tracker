@@ -1,19 +1,17 @@
 import ReportForm from "@/Components/Main/ReportForm";
 import ZoneArea from "@/Components/Main/ZoneArea";
 import ZonePicker from "@/Components/Main/ZonePicker";
-import Area from "@/Components/Maps/Area";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
-import { ZonePickerContext, ZonePickerProvider } from "@/Hooks/UseZonePicker";
+import { ZonePickerProvider } from "@/Hooks/UseZonePicker";
 import AppLayout from "@/Layouts/AppLayout";
 import { Head } from "@inertiajs/react";
-import { useContext } from "react";
 
 export default function Main(props: any) {
   return (
     <ZonePickerProvider zones={props.zones}>
       <AppLayout auth={props.auth}>
         <Head title="Inicio" />
-        <main className="w-full p-4 flex-grow flex flex-col text-sm font-semibold mt-16">
+        <main className="w-full p-4 flex-grow flex flex-col text-sm font-semibold">
           <div className="flex justify-between mb-5 items-center">
             <ZonePicker zones={props.zones} />
             <ReportForm />

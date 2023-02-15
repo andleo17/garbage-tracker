@@ -41,11 +41,16 @@ class ZoneController extends Controller
   public function store(StoreZoneRequest $request)
   {
     $zone = new Zone();
+
     $zone->name = $request->name;
     $zone->state = $request->state;
     $zone->area = new Polygon([new LineString(array_map(function ($p) {
       return new Point($p['lat'], $p['lng']);
     }, $request->area))]);
+
+    $zone->save();
+
+    return redirect()->route('admin.zones.index');
   }
 
   /**

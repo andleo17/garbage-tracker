@@ -18,7 +18,7 @@ class ZonePolicy
    */
   public function viewAny(User $user)
   {
-    //
+    return true;
   }
 
   /**
@@ -30,7 +30,7 @@ class ZonePolicy
    */
   public function view(User $user, Zone $zone)
   {
-    //
+    return true;
   }
 
   /**
@@ -53,7 +53,7 @@ class ZonePolicy
    */
   public function update(User $user, Zone $zone)
   {
-    //
+    return true;
   }
 
   /**
@@ -65,7 +65,7 @@ class ZonePolicy
    */
   public function delete(User $user, Zone $zone)
   {
-    //
+    return true;
   }
 
   /**
@@ -77,7 +77,7 @@ class ZonePolicy
    */
   public function restore(User $user, Zone $zone)
   {
-    //
+    return true;
   }
 
   /**
@@ -89,6 +89,6 @@ class ZonePolicy
    */
   public function forceDelete(User $user, Zone $zone)
   {
-    //
+    return true;
   }
 }

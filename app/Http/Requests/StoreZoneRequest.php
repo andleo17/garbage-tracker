@@ -13,7 +13,7 @@ class StoreZoneRequest extends FormRequest
    */
   public function authorize()
   {
-    return false;
+    return true;
   }
 
   /**
@@ -25,7 +25,8 @@ class StoreZoneRequest extends FormRequest
   {
     return [
       'name' => 'string|required',
-      'area' => 'required'
+      'area' => 'required|array',
+      'state' => 'boolean|required'
     ];
   }
 }
