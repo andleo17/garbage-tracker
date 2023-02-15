@@ -12,7 +12,7 @@ function Navbar({
   sideBarButton,
 }: PropsWithChildren<NavbarProps>) {
   return (
-    <FBNavbar fluid={true} className="fixed z-50 w-full top-0">
+    <FBNavbar fluid={true} className="w-full">
       <div className="flex items-center gap-3">
         {sideBarButton}
         <FBNavbar.Brand href="/">

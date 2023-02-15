@@ -13,7 +13,7 @@ import NavLink from "@/Components/Common/NavLink";
 function AdminLayout({ children, auth }: PropsWithChildren<any>) {
   return (
     <Flowbite>
-      <div className="bg-zinc-100 text-gray-900 dark:bg-[#020617] dark:text-white h-full">
+      <div className="bg-zinc-100 text-gray-900 dark:bg-[#020617] dark:text-white h-full flex flex-col">
         <Navbar
           appName="JLO Limpio"
           sideBarButton={
@@ -71,9 +71,7 @@ function AdminLayout({ children, auth }: PropsWithChildren<any>) {
             label="Zonas"
           ></Sidebar.Item>
         </Sidebar>
-        <main className="p-4 sm:ml-64">
-          <div className="mt-14">{children}</div>
-        </main>
+        <main className="p-4 ml-0 sm:ml-64">{children}</main>
       </div>
     </Flowbite>
   );
