@@ -10,10 +10,15 @@ import {
 
 import { Wrapper } from "@googlemaps/react-wrapper";
 
+interface MapProps extends google.maps.MapOptions {
+  sizeClass?: string;
+}
+
 export default function Map({
   children,
+  sizeClass = "h-full",
   ...options
-}: PropsWithChildren<google.maps.MapOptions>) {
+}: PropsWithChildren<MapProps>) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map>();
 
@@ -25,7 +30,7 @@ export default function Map({
 
   return (
     <>
-      <div ref={mapRef} className="h-full text-gray-900" />
+      <div ref={mapRef} className={`text-gray-900 ${sizeClass}`} />
       {Children.map(children, (el) => {
         if (isValidElement<{ map: google.maps.Map }>(el)) {
           return cloneElement(el, { map });

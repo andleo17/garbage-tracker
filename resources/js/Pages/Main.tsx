@@ -13,7 +13,7 @@ export default function Main(props: any) {
     <ZonePickerProvider zones={props.zones}>
       <AppLayout auth={props.auth}>
         <Head title="Inicio" />
-        <main className="w-full p-4 flex-grow flex flex-col text-sm font-semibold">
+        <main className="w-full p-4 flex-grow flex flex-col text-sm font-semibold mt-16">
           <div className="flex justify-between mb-5 items-center">
             <ZonePicker zones={props.zones} />
             <ReportForm />
