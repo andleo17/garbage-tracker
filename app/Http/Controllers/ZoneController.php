@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreZoneRequest;
 use App\Http\Requests\UpdateZoneRequest;
 use App\Models\Zone;
+use Grimzy\LaravelMysqlSpatial\Types\LineString;
+use Grimzy\LaravelMysqlSpatial\Types\Point;
+use Grimzy\LaravelMysqlSpatial\Types\Polygon;
 use Inertia\Inertia;
 
 class ZoneController extends Controller
@@ -26,7 +29,7 @@ class ZoneController extends Controller
    */
   public function create()
   {
-    //
+    return Inertia::render('Admin/Zones/Create');
   }
 
   /**
@@ -37,7 +40,12 @@ class ZoneController extends Controller
    */
   public function store(StoreZoneRequest $request)
   {
-    //
+    $zone = new Zone();
+    $zone->name = $request->name;
+    $zone->state = $request->state;
+    $zone->area = new Polygon([new LineString(array_map(function ($p) {
+      return new Point($p['lat'], $p['lng']);
+    }, $request->area))]);
   }
 
   /**

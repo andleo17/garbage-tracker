@@ -2,6 +2,7 @@ import {
   Children,
   cloneElement,
   isValidElement,
+  MouseEventHandler,
   PropsWithChildren,
   useEffect,
   useRef,
@@ -9,14 +10,17 @@ import {
 } from "react";
 
 import { Wrapper } from "@googlemaps/react-wrapper";
+import { WrapperProps } from "@googlemaps/react-wrapper";
 
 interface MapProps extends google.maps.MapOptions {
-  sizeClass?: string;
+  className?: string;
+  onClick?: MouseEventHandler<HTMLDivElement>;
 }
 
 export default function Map({
   children,
-  sizeClass = "h-full",
+  className = "h-full",
+  onClick,
   ...options
 }: PropsWithChildren<MapProps>) {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -30,7 +34,11 @@ export default function Map({
 
   return (
     <>
-      <div ref={mapRef} className={`text-gray-900 ${sizeClass}`} />
+      <div
+        ref={mapRef}
+        className={`text-gray-900 ${className}`}
+        onClick={onClick}
+      />
       {Children.map(children, (el) => {
         if (isValidElement<{ map: google.maps.Map }>(el)) {
           return cloneElement(el, { map });
@@ -41,8 +49,13 @@ export default function Map({
   );
 }
 
-export function MapWrapper({ children }: PropsWithChildren) {
+export function MapWrapper({
+  children,
+  libraries = ["marker"],
+}: PropsWithChildren<Omit<WrapperProps, "apiKey">>) {
   return (
-    <Wrapper apiKey={import.meta.env.GOOGLE_MAPS_API_KEY}>{children}</Wrapper>
+    <Wrapper apiKey={import.meta.env.GOOGLE_MAPS_API_KEY} libraries={libraries}>
+      {children}
+    </Wrapper>
   );
 }
