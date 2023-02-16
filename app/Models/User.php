@@ -43,4 +43,13 @@ class User extends Authenticatable
   protected $casts = [
     'email_verified_at' => 'datetime',
   ];
+
+  protected $appends = [
+    'fullname'
+  ];
+
+  public function getFullnameAttribute()
+  {
+    return "{$this->name} {$this->lastname}";
+  }
 }

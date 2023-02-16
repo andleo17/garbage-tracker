@@ -24,7 +24,7 @@ function Sidebar({ children }: PropsWithChildren) {
   return (
     <aside
       id="logo-sidebar"
-      className="fixed top-[60px] left-0 bottom-0 z-40 w-64 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700"
+      className="fixed top-0 sm:top-[60px] left-0 bottom-0 z-40 w-64 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700"
       aria-label="Sidebar"
     >
       <div className="h-full p-3 pb-4 overflow-y-auto bg-white dark:bg-gray-800">

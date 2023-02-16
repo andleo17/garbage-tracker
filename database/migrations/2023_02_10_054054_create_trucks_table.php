@@ -18,6 +18,7 @@ return new class extends Migration
       $table->string('licensePlate')->unique();
       $table->point('location')->nullable();
       $table->lineString('route');
+      $table->boolean('state')->default(true);
       $table->timestamps();
       $table->foreignId('zone_id')->nullable()->constrained();
       $table->foreignId('user_id')->nullable()->constrained();

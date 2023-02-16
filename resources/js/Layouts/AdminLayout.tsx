@@ -66,12 +66,10 @@ function AdminLayout({ children, auth }: PropsWithChildren<any>) {
           )}
         </Navbar>
         <Sidebar>
-          <Sidebar.Item
-            path={route("admin.zones.index")}
-            label="Zonas"
-          ></Sidebar.Item>
+          <Sidebar.Item path={route("admin.zones.index")} label="Zonas" />
+          <Sidebar.Item path={route("admin.trucks.index")} label="Camiones" />
         </Sidebar>
-        <main className="p-4 ml-0 sm:ml-64">{children}</main>
+        <main className="p-4 ml-0 sm:ml-64 overflow-y-auto">{children}</main>
       </div>
     </Flowbite>
   );

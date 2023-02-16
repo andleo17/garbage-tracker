@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TruckController;
 use App\Http\Controllers\ZoneController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -10,4 +11,5 @@ Route::middleware('auth')->group(function () {
   })->name('admin.dashboard');
 
   Route::resource('zones', ZoneController::class)->names('admin.zones');
+  Route::resource('trucks', TruckController::class)->names('admin.trucks');
 });
