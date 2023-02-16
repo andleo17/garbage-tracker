@@ -10,7 +10,7 @@ interface ZoneFormProps {
 }
 
 function ZoneForm({ zone }: ZoneFormProps) {
-  const { data, setData, post, processing, errors } = useForm({
+  const { data, setData, post, processing, errors, put } = useForm({
     name: zone?.name || "",
     area: zone?.area || [],
     state: zone?.state || true,
@@ -20,23 +20,26 @@ function ZoneForm({ zone }: ZoneFormProps) {
     const polygonPoints = polygon
       .getPath()
       .getArray()
-      .map((p: any) => ({ lat: p.lat(), lng: p.lng() }));
+      .map((p) => ({ lat: p.lat(), lng: p.lng() }));
 
     polygonPoints.push(polygonPoints[0]);
-
-    console.log(polygonPoints);
 
     setData("area", polygonPoints);
   }
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    post(route("admin.zones.store"));
+    if (zone) {
+      put(route("admin.zones.update", { id: zone.id }));
+    } else {
+      post(route("admin.zones.store"));
+    }
   };
 
   const handlePolygonComplete = (e: any) => {
     if (e.type === "polygon") {
       setPolygonData(e.overlay);
+      e.overlay.setMap(null);
     }
   };
 
@@ -71,9 +74,9 @@ function ZoneForm({ zone }: ZoneFormProps) {
               mapTypeControl={false}
               className="h-[500px]"
             >
-              {zone?.area ? (
+              {data.area.length > 0 ? (
                 <Area
-                  paths={zone.area}
+                  paths={data.area}
                   editable
                   draggable
                   onChange={setPolygonData}

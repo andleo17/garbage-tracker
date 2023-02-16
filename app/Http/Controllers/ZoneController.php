@@ -84,7 +84,15 @@ class ZoneController extends Controller
    */
   public function update(UpdateZoneRequest $request, Zone $zone)
   {
-    //
+    $zone->name = $request->name;
+    $zone->state = $request->state;
+    $zone->area = new Polygon([new LineString(array_map(function ($p) {
+      return new Point($p['lat'], $p['lng']);
+    }, $request->area))]);
+
+    $zone->save();
+
+    return redirect()->route('admin.zones.index');
   }
 
   /**
@@ -95,6 +103,7 @@ class ZoneController extends Controller
    */
   public function destroy(Zone $zone)
   {
-    //
+    $zone->delete();
+    return redirect()->route('admin.zones.index');
   }
 }

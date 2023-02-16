@@ -20,8 +20,8 @@ class ZoneFactory extends Factory
    */
   public function definition()
   {
-    $lng = $this->faker->randomFloat(14, -6.77, -6.73);
-    $lat = $this->faker->randomFloat(14, -79.86, -79.81);
+    $lat = $this->faker->randomFloat(14, -6.77, -6.73);
+    $lng = $this->faker->randomFloat(14, -79.86, -79.81);
 
     return [
       'name' => $this->faker->city(),

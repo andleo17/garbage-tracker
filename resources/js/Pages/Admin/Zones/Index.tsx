@@ -2,6 +2,7 @@ import NavLink from "@/Components/Common/NavLink";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, Link } from "@inertiajs/react";
 import { Table } from "flowbite-react";
+import { Method } from "@inertiajs/core";
 
 function Index({ auth, zones }: any) {
   return (
@@ -21,6 +22,9 @@ function Index({ auth, zones }: any) {
             <Table.HeadCell>
               <span className="sr-only">Editar</span>
             </Table.HeadCell>
+            <Table.HeadCell>
+              <span className="sr-only">Eliminar</span>
+            </Table.HeadCell>
           </Table.Head>
           <Table.Body className="divide-y">
             {zones.map((z: any) => (
@@ -38,6 +42,16 @@ function Index({ auth, zones }: any) {
                     className="font-medium text-blue-600 hover:underline dark:text-blue-500"
                   >
                     Editar
+                  </Link>
+                </Table.Cell>
+                <Table.Cell>
+                  <Link
+                    href={route("admin.zones.destroy", z.id)}
+                    className="font-medium text-red-600 hover:underline dark:text-red-500"
+                    method={Method.DELETE}
+                    as="button"
+                  >
+                    Eliminar
                   </Link>
                 </Table.Cell>
               </Table.Row>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 interface AreaProps extends google.maps.PolygonOptions {
-  onChange?: Function;
+  onChange?: (polygon: google.maps.Polygon) => void;
 }
 
 function Area({ onChange, ...options }: AreaProps): JSX.Element {
@@ -23,8 +23,8 @@ function Area({ onChange, ...options }: AreaProps): JSX.Element {
     if (area && options.paths) {
       area.setOptions(options);
       if (onChange) {
-        area.addListener("dragend", onChange);
-        area.addListener("bounds_changed", onChange);
+        area.addListener("dragend", () => onChange(area));
+        area.addListener("mouseup", () => onChange(area));
       }
     }
   }, [area, options]);

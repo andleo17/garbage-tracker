@@ -13,7 +13,7 @@ class UpdateZoneRequest extends FormRequest
    */
   public function authorize()
   {
-    return false;
+    return true;
   }
 
   /**
@@ -24,8 +24,9 @@ class UpdateZoneRequest extends FormRequest
   public function rules()
   {
     return [
-      'name' => 'string|nullable',
-      'area' => 'nullable'
+      'name' => 'string|required',
+      'area' => 'required|array',
+      'state' => 'boolean|required'
     ];
   }
 }
