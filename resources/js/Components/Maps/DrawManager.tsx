@@ -30,12 +30,17 @@ function DrawManager({
   });
 
   useEffect(() => {
+    let listener: google.maps.MapsEventListener;
     if (drawManager) {
       drawManager.setOptions(options);
       if (eventHandler) {
-        drawManager.addListener("overlaycomplete", eventHandler);
+        listener = drawManager.addListener("overlaycomplete", eventHandler);
       }
     }
+
+    return () => {
+      if (eventHandler && listener) listener.remove();
+    };
   }, [drawManager, options]);
 
   return null;
