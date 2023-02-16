@@ -43,7 +43,7 @@ function Index({ auth, trucks }: any) {
                 <Table.Cell>{z.user.fullname}</Table.Cell>
                 <Table.Cell>
                   <Link
-                    href={route("admin.zones.edit", z.id)}
+                    href={route("admin.trucks.edit", z.id)}
                     className="font-medium text-blue-600 hover:underline dark:text-blue-500"
                   >
                     Editar
@@ -51,7 +51,7 @@ function Index({ auth, trucks }: any) {
                 </Table.Cell>
                 <Table.Cell>
                   <Link
-                    href={route("admin.zones.destroy", z.id)}
+                    href={route("admin.trucks.destroy", z.id)}
                     className="font-medium text-red-600 hover:underline dark:text-red-500"
                     method={Method.DELETE}
                     as="button"

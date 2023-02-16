@@ -4,7 +4,7 @@ import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Polyline from "@/Components/Maps/Polyline";
 import { useForm } from "@inertiajs/react";
 import { Button, Label, Select, TextInput, ToggleSwitch } from "flowbite-react";
-import { FormEventHandler, useEffect } from "react";
+import { FormEventHandler, useEffect, useState } from "react";
 
 interface TruckProps {
   truck?: any;
@@ -45,10 +45,6 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
     user_id: truck?.user_id || "-1",
   });
 
-  useEffect(() => {
-    console.log(data);
-  }, [data]);
-
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
     if (truck) {
@@ -67,18 +63,18 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
     setData("route", polylinePoints);
   }
 
-  function handlePolygonComplete(e: any) {
+  async function handlePolygonComplete(e: any) {
     if (e.type === "polyline") {
-      runSnapToRoad(e.overlay).then((path) => {
-        setData("route", path);
-      });
-      // setData(
-      //   "route",
-      //   e.overlay
-      //     .getPath()
-      //     .getArray()
-      //     .map((p: any) => ({ lat: p.lat(), lng: p.lng() }))
-      // );
+      let path = [];
+      try {
+        path = await runSnapToRoad(e.overlay);
+      } catch (error) {
+        path = e.overlay
+          .getPath()
+          .getArray()
+          .map((p: any) => ({ lat: p.lat(), lng: p.lng() }));
+      }
+      setData("route", path);
       e.overlay.setMap(null);
     }
   }

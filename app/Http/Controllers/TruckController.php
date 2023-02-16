@@ -75,7 +75,7 @@ class TruckController extends Controller
    */
   public function edit(Truck $truck)
   {
-    //
+    return Inertia::render('Admin/Trucks/Edit', ['truck' => $truck, 'zones' => Zone::all(), 'drivers' => User::all()]);
   }
 
   /**
@@ -98,6 +98,7 @@ class TruckController extends Controller
    */
   public function destroy(Truck $truck)
   {
-    //
+    $truck->delete();
+    return redirect()->route('admin.trucks.index');
   }
 }
