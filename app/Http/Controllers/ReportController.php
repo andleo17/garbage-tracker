@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Requests\UpdateReportRequest;
 use App\Models\Report;
+use Grimzy\LaravelMysqlSpatial\Types\Point;
 use Inertia\Inertia;
 
 class ReportController extends Controller
@@ -16,7 +17,7 @@ class ReportController extends Controller
    */
   public function index()
   {
-    return Inertia::render('Admin/Reports/Index', ['reports' => Report::all()]);
+    return Inertia::render('Admin/Reports/Index', ['reports' => Report::with('user')->get()]);
   }
 
   /**
@@ -37,7 +38,27 @@ class ReportController extends Controller
    */
   public function store(StoreReportRequest $request)
   {
-    print($request->all());
+    $report = new Report();
+
+    $location = json_decode($request->location);
+
+    $report->location = new Point($location->lat, $location->lng);
+    $report->description = $request->description;
+    $report->is_important = $request->isImportant;
+    $report->user_id = $request->user()->id;
+
+    if ($request->hasFile('photos')) {
+      $photos_paths = [];
+      foreach ($request->file('photos') as $photo) {
+        $path = $photo->store('images/reports');
+        array_push($photos_paths, $path);
+      }
+      $report->image_paths = json_encode($photos_paths);
+    }
+
+    $report->save();
+
+    return;
   }
 
   /**
@@ -59,7 +80,7 @@ class ReportController extends Controller
    */
   public function edit(Report $report)
   {
-    return Inertia::render('Admin/Reports/Edit', ['report' => $report]);
+    return Inertia::render('Admin/Reports/Edit', ['report' => $report->load('user')]);
   }
 
   /**

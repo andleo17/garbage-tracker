@@ -17,9 +17,9 @@ return new class extends Migration
       $table->id();
       $table->point('location');
       $table->text('description');
-      $table->json('image_paths');
+      $table->json('image_paths')->nullable();
       $table->boolean('is_important')->default(false);
-      $table->boolean('state')->default(true);
+      $table->enum('state', ['Pending', 'Accepted', 'Rejected'])->default('Pending');
       $table->timestamps();
       $table->softDeletes();
       $table->foreignId('user_id')->constrained();

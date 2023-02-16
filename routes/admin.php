@@ -13,5 +13,5 @@ Route::middleware('auth')->group(function () {
 
   Route::resource('zones', ZoneController::class)->names('admin.zones');
   Route::resource('trucks', TruckController::class)->names('admin.trucks');
-  Route::resource('reports', ReportController::class)->names('admin.reports');
+  Route::resource('reports', ReportController::class)->except('store')->names('admin.reports');
 });

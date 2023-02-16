@@ -25,6 +25,7 @@ function ReportForm({ auth }: ReportFormProps) {
   const { location, locationError } = useLocation();
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    console.log(data);
     e.preventDefault();
     post(route("reports.store"), {
       onSuccess() {
@@ -34,7 +35,11 @@ function ReportForm({ auth }: ReportFormProps) {
   };
 
   useEffect(() => {
-    if (location) setData("location", location);
+    if (location)
+      setData(
+        "location",
+        JSON.stringify({ lat: location.latitude, lng: location.longitude })
+      );
   }, [location]);
 
   return (

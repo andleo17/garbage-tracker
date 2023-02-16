@@ -11,6 +11,7 @@ function formatDescription(description: string) {
 }
 
 function Index({ auth, reports }: any) {
+  console.log(reports);
   return (
     <AdminLayout auth={auth}>
       <Head title="Lista de reportes" />
@@ -42,7 +43,7 @@ function Index({ auth, reports }: any) {
                 <Table.Cell>{r.state}</Table.Cell>
                 <Table.Cell>
                   <Link
-                    href={route("admin.trucks.edit", r.id)}
+                    href={route("admin.reports.edit", r.id)}
                     className="font-medium text-blue-600 hover:underline dark:text-blue-500"
                   >
                     Editar
