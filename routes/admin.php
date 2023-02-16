@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TruckController;
 use App\Http\Controllers\ZoneController;
 use Illuminate\Support\Facades\Route;
@@ -12,4 +13,5 @@ Route::middleware('auth')->group(function () {
 
   Route::resource('zones', ZoneController::class)->names('admin.zones');
   Route::resource('trucks', TruckController::class)->names('admin.trucks');
+  Route::resource('reports', ReportController::class)->names('admin.reports');
 });

@@ -5,7 +5,6 @@ import { Table } from "flowbite-react";
 import { Method } from "@inertiajs/core";
 
 function Index({ auth, trucks }: any) {
-  console.log(trucks);
   return (
     <AdminLayout auth={auth}>
       <Head title="Lista de camiones" />

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Requests\UpdateReportRequest;
 use App\Models\Report;
+use Inertia\Inertia;
 
 class ReportController extends Controller
 {
@@ -15,7 +16,7 @@ class ReportController extends Controller
    */
   public function index()
   {
-    //
+    return Inertia::render('Admin/Reports/Index', ['reports' => Report::all()]);
   }
 
   /**
@@ -47,7 +48,7 @@ class ReportController extends Controller
    */
   public function show(Report $report)
   {
-    //
+    return Inertia::render('Admin/Reports/Show', ['report' => $report]);
   }
 
   /**
@@ -58,7 +59,7 @@ class ReportController extends Controller
    */
   public function edit(Report $report)
   {
-    //
+    return Inertia::render('Admin/Reports/Edit', ['report' => $report]);
   }
 
   /**

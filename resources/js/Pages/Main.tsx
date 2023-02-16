@@ -14,7 +14,7 @@ export default function Main(props: any) {
         <main className="w-full p-4 flex-grow flex flex-col text-sm font-semibold">
           <div className="flex justify-between mb-5 items-center">
             <ZonePicker zones={props.zones} />
-            <ReportForm />
+            <ReportForm auth={props.auth} />
           </div>
           <MapWrapper>
             <Map

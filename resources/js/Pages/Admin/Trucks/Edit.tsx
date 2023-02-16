@@ -5,7 +5,7 @@ import { Head } from "@inertiajs/react";
 function Edit(props: any) {
   return (
     <AdminLayout auth={props.auth}>
-      <Head title="Editar zona" />
+      <Head title="Editar camión" />
       <TruckForm
         truck={props.truck}
         drivers={props.drivers}
