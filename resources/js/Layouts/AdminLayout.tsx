@@ -68,6 +68,7 @@ function AdminLayout({ children, auth }: PropsWithChildren<any>) {
           <Sidebar.Item path={route("admin.zones.index")} label="Zonas" />
           <Sidebar.Item path={route("admin.trucks.index")} label="Camiones" />
           <Sidebar.Item path={route("admin.reports.index")} label="Reportes" />
+          <Sidebar.Item path={route("admin.users.index")} label="Usuarios" />
         </Sidebar>
         <main className="p-4 ml-0 sm:ml-64 overflow-y-auto">{children}</main>
       </div>

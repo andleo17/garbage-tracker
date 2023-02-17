@@ -36,7 +36,7 @@ function Index({ auth, reports }: any) {
             {reports.map((r: any) => (
               <Table.Row
                 key={r.id}
-                className={`dark:border-gray-700 ${
+                className={`dark:border-gray-700 dark:bg-gray-800 ${
                   r.is_important &&
                   r.state === "Pending" &&
                   "animate-pulse-emergency dark:animate-pulse-emergency-dark dark:text-white text-black"
