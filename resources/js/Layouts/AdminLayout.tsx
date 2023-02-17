@@ -1,4 +1,3 @@
-import "flowbite";
 import Sidebar from "@/Components/Admin/Sidebar";
 import Navbar from "@/Components/App/Navbar";
 import AdminIcon from "@/Icons/AdminIcon";

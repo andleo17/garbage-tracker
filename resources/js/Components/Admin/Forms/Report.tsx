@@ -1,18 +1,25 @@
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Marker from "@/Components/Maps/Marker";
 import { useForm } from "@inertiajs/react";
-import { Button, Label, Select, TextInput, ToggleSwitch } from "flowbite-react";
-import { FormEventHandler } from "react";
+import { Button, Label, Modal, Select, TextInput } from "flowbite-react";
+import { FormEventHandler, useRef, useState } from "react";
 
 interface ReportFormProps {
   report: any;
 }
 
+const ReportState: Record<string, string> = {
+  Pending: "gray",
+  Accepted: "success",
+  Rejected: "failure",
+};
+
 function ReportForm({ report }: ReportFormProps) {
-  console.log(report);
   const { data, setData, processing, errors, put } = useForm({
     state: report.state || "Pending",
   });
+  const [modalOpen, setModalOpen] = useState(false);
+  const imageRef = useRef<HTMLImageElement>();
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
@@ -20,78 +27,98 @@ function ReportForm({ report }: ReportFormProps) {
   };
 
   return (
-    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div>
-        <div className="mb-2 block">
-          <Label value="Ciudadano" />
+    <>
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+        <div>
+          <div className="mb-2 block">
+            <Label value="Ciudadano" htmlFor="citizen" />
+          </div>
+          <TextInput
+            id="citizen"
+            type="text"
+            value={report.user.fullname}
+            readOnly
+          />
         </div>
-        <TextInput type="text" value={report.user.fullname} disabled />
-      </div>
-      <div>
-        <div className="mb-2 block">
-          <Label value="Ubicación" />
+        <div>
+          <div className="mb-2 block">
+            <Label
+              value="Descripción"
+              htmlFor="description"
+              color={report.is_important ? "failure" : "gray"}
+            />
+          </div>
+          <textarea
+            id="description"
+            className="block w-full border-2 bg-gray-50 border-red-300 text-gray-900 focus:border-red-500 focus:ring-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-red-500 dark:focus:ring-red-500 rounded-lg p-2.5 text-sm"
+            value={report.description}
+            readOnly
+          />
         </div>
-        <MapWrapper>
-          <Map
-            zoom={15}
-            center={{ lat: report.location.lat, lng: report.location.lng }}
-            mapTypeControl={false}
-            className="h-[500px]"
+        <div>
+          <div className="mb-2 block">
+            <Label htmlFor="state" value="Estado" />
+          </div>
+          <Select
+            id="state"
+            value={data.state}
+            onChange={(e) => setData("state", e.target.value)}
+            color={ReportState[data.state]}
+            required
           >
-            <Marker position={report.location} />
-          </Map>
-        </MapWrapper>
-      </div>
-      {/* <div>
-        <div className="mb-2 block">
-          <Label htmlFor="zone_id" value="Zona" />
+            <option value="Pending">Pendiente</option>
+            <option value="Accepted">Atendido</option>
+            <option value="Rejected">Rechazado</option>
+          </Select>
         </div>
-        <Select
-          id="zone_id"
-          value={data.zone_id}
-          onChange={(e) => setData("zone_id", e.target.value)}
-          required
-        >
-          <option value="-1" disabled>
-            Selecciona una zona
-          </option>
-          {zones.map((z) => (
-            <option value={z.id} key={z.id}>
-              {z.name}
-            </option>
-          ))}
-        </Select>
-      </div> */}
-      {/* <div>
-        <div className="mb-2 block">
-          <Label htmlFor="user_id" value="Chofer" />
+        {report.image_paths && (
+          <div>
+            <div className="mb-2 block">
+              <Label htmlFor="images" value="Fotos de prueba" />
+            </div>
+            <div className="flex gap-2 flex-col sm:flex-row">
+              {report.image_paths.map((i: string) => (
+                <img
+                  src={"/" + i}
+                  alt={i}
+                  key={i}
+                  data-modal-target="image-modal"
+                  data-modal-show="image-modal"
+                  className="w-full sm:w-80 object-cover cursor-pointer"
+                  onClick={() => {
+                    imageRef.current.src = "/" + i;
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+        <div>
+          <div className="mb-2 block">
+            <Label value="Ubicación" />
+          </div>
+          <MapWrapper>
+            <Map
+              zoom={15}
+              center={{ lat: report.location.lat, lng: report.location.lng }}
+              mapTypeControl={false}
+              className="h-[500px]"
+              streetViewControl={true}
+            >
+              <Marker position={report.location} />
+            </Map>
+          </MapWrapper>
         </div>
-        <Select
-          id="user_id"
-          value={data.user_id}
-          onChange={(e) => setData("user_id", e.target.value)}
-          required
-        >
-          <option value="-1" disabled>
-            Selecciona un usuario
-          </option>
-          {drivers.map((d) => (
-            <option value={d.id} key={d.id}>
-              {d.lastname}, {d.name}
-            </option>
-          ))}
-        </Select>
-      </div> */}
-
-      <ToggleSwitch
-        checked={data.state}
-        label="Activo"
-        onChange={(e) => setData("state", e)}
-      />
-      <Button type="submit" disabled={processing}>
-        Guardar
-      </Button>
-    </form>
+        <Button type="submit" disabled={processing}>
+          Guardar
+        </Button>
+      </form>
+      <Modal show={modalOpen} size="7xl" id="image-modal">
+        <Modal.Body>
+          <img ref={imageRef} alt="Zoomed image" className="w-full h-full" />
+        </Modal.Body>
+      </Modal>
+    </>
   );
 }
 

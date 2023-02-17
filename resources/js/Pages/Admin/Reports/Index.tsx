@@ -1,8 +1,6 @@
-import NavLink from "@/Components/Common/NavLink";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, Link } from "@inertiajs/react";
 import { Table } from "flowbite-react";
-import { Method } from "@inertiajs/core";
 
 function formatDescription(description: string) {
   if (description.length < 40) return description;
@@ -10,8 +8,13 @@ function formatDescription(description: string) {
   return description.slice(0, 40) + "...";
 }
 
+const ReportState: Record<string, string> = {
+  Pending: "Pendiente",
+  Accepted: "Atendido",
+  Rejected: "Rechazado",
+};
+
 function Index({ auth, reports }: any) {
-  console.log(reports);
   return (
     <AdminLayout auth={auth}>
       <Head title="Lista de reportes" />
@@ -24,6 +27,7 @@ function Index({ auth, reports }: any) {
             <Table.HeadCell>Ciudadano</Table.HeadCell>
             <Table.HeadCell>Importante</Table.HeadCell>
             <Table.HeadCell>Estado</Table.HeadCell>
+            <Table.HeadCell>Fecha</Table.HeadCell>
             <Table.HeadCell>
               <span className="sr-only">Editar</span>
             </Table.HeadCell>
@@ -32,15 +36,20 @@ function Index({ auth, reports }: any) {
             {reports.map((r: any) => (
               <Table.Row
                 key={r.id}
-                className="bg-white dark:border-gray-700 dark:bg-gray-800"
+                className={`dark:border-gray-700 ${
+                  r.is_important &&
+                  r.state === "Pending" &&
+                  "animate-pulse-emergency dark:animate-pulse-emergency-dark dark:text-white text-black"
+                }`}
               >
                 <Table.Cell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
                   {r.id}
                 </Table.Cell>
                 <Table.Cell>{formatDescription(r.description)}</Table.Cell>
                 <Table.Cell>{r.user.fullname}</Table.Cell>
-                <Table.Cell>{r.is_importante ? "Sí" : "No"}</Table.Cell>
-                <Table.Cell>{r.state}</Table.Cell>
+                <Table.Cell>{r.is_important ? "Sí" : "No"}</Table.Cell>
+                <Table.Cell>{ReportState[r.state]}</Table.Cell>
+                <Table.Cell>{r.created_at}</Table.Cell>
                 <Table.Cell>
                   <Link
                     href={route("admin.reports.edit", r.id)}

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Casts\TimeAgo;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Requests\UpdateReportRequest;
 use App\Models\Report;
@@ -17,7 +18,12 @@ class ReportController extends Controller
    */
   public function index()
   {
-    return Inertia::render('Admin/Reports/Index', ['reports' => Report::with('user')->get()]);
+    $reports = Report::orderBy('state', 'asc')
+      ->orderBy('created_at', 'desc')
+      ->with('user')
+      ->withCasts(['created_at' => TimeAgo::class])
+      ->get();
+    return Inertia::render('Admin/Reports/Index', ['reports' => $reports]);
   }
 
   /**
@@ -40,9 +46,7 @@ class ReportController extends Controller
   {
     $report = new Report();
 
-    $location = json_decode($request->location);
-
-    $report->location = new Point($location->lat, $location->lng);
+    $report->location = $request->location;
     $report->description = $request->description;
     $report->is_important = $request->isImportant;
     $report->user_id = $request->user()->id;
@@ -50,10 +54,10 @@ class ReportController extends Controller
     if ($request->hasFile('photos')) {
       $photos_paths = [];
       foreach ($request->file('photos') as $photo) {
-        $path = $photo->store('images/reports');
+        $path = $photo->store('public/images/reports');
         array_push($photos_paths, $path);
       }
-      $report->image_paths = json_encode($photos_paths);
+      $report->image_paths = $photos_paths;
     }
 
     $report->save();
@@ -69,7 +73,7 @@ class ReportController extends Controller
    */
   public function show(Report $report)
   {
-    return Inertia::render('Admin/Reports/Show', ['report' => $report]);
+    //
   }
 
   /**
@@ -92,7 +96,10 @@ class ReportController extends Controller
    */
   public function update(UpdateReportRequest $request, Report $report)
   {
-    //
+    $report->state = $request->state;
+    $report->save();
+
+    return redirect()->route('admin.reports.index');
   }
 
   /**

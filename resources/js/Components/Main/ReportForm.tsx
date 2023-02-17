@@ -25,7 +25,6 @@ function ReportForm({ auth }: ReportFormProps) {
   const { location, locationError } = useLocation();
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
-    console.log(data);
     e.preventDefault();
     post(route("reports.store"), {
       onSuccess() {
