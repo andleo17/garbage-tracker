@@ -46,6 +46,7 @@ class UserController extends Controller
     $user->lastname = $request->lastname;
     $user->email = $request->email;
     $user->state = $request->state;
+    $user->role = $request->role;
     $user->password = Hash::make($request->password);
 
     $user->save();
@@ -88,6 +89,7 @@ class UserController extends Controller
     $user->name = $request->name;
     $user->lastname = $request->lastname;
     $user->email = $request->email;
+    $user->role = $request->role;
     $user->state = $request->state;
 
     if ($request->password) $user->password = Hash::make($request->password);

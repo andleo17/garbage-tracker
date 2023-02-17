@@ -4,6 +4,12 @@ import { Head, Link } from "@inertiajs/react";
 import { Table } from "flowbite-react";
 import { Method } from "@inertiajs/core";
 
+const UserRole: Record<string, string> = {
+  Citizen: "Ciudadano",
+  Driver: "Conductor",
+  Admin: "Administrador",
+};
+
 function Index({ auth, users }: any) {
   return (
     <AdminLayout auth={auth}>
@@ -40,7 +46,7 @@ function Index({ auth, users }: any) {
                 </Table.Cell>
                 <Table.Cell>{u.dni}</Table.Cell>
                 <Table.Cell>{u.fullname}</Table.Cell>
-                <Table.Cell>Ciudadano</Table.Cell>
+                <Table.Cell>{UserRole[u.role]}</Table.Cell>
                 <Table.Cell>{u.state ? "Activo" : "Inactivo"}</Table.Cell>
                 <Table.Cell>
                   <Link

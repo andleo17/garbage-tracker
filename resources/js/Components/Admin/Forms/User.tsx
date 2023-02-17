@@ -1,5 +1,5 @@
 import { useForm } from "@inertiajs/react";
-import { Button, Label, TextInput, ToggleSwitch } from "flowbite-react";
+import { Button, Label, Select, TextInput, ToggleSwitch } from "flowbite-react";
 import { FormEventHandler, useEffect } from "react";
 
 interface UserFormProps {
@@ -13,6 +13,7 @@ function UserForm({ user }: UserFormProps) {
       name: user?.name || "",
       lastname: user?.lastname || "",
       email: user?.email || "",
+      role: user?.role || "Citizen",
       password: "",
       password_confirmation: "",
       state: user?.state || true,
@@ -96,6 +97,21 @@ function UserForm({ user }: UserFormProps) {
           helperText={errors.email}
           required
         />
+      </div>
+      <div>
+        <div className="mb-2 block">
+          <Label htmlFor="role" value="Rol" />
+        </div>
+        <Select
+          id="role"
+          value={data.role}
+          onChange={(e) => setData("role", e.target.value)}
+          helperText={errors.role}
+        >
+          <option value="Citizen">Ciudadano</option>
+          <option value="Driver">Conductor</option>
+          <option value="Admin">Administrador</option>
+        </Select>
       </div>
       <div>
         <div className="mb-2 block">

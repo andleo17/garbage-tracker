@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules;
+use Illuminate\Validation\Rules\Enum;
 
 class UpdateUserRequest extends FormRequest
 {
@@ -30,6 +32,7 @@ class UpdateUserRequest extends FormRequest
       'name' => 'required|string|max:255',
       'lastname' => 'required|string|max:255',
       'email' => 'required|string|email|max:255',
+      'role' => ['required', new Enum(UserRole::class)],
       'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
     ];
   }

@@ -22,6 +22,7 @@ return new class extends Migration
       $table->boolean('state')->default(true);
       $table->timestamp('email_verified_at')->nullable();
       $table->string('password');
+      $table->enum('role', ['Citizen', 'Driver', 'Admin'])->default('Citizen');
       $table->rememberToken();
       $table->timestamps();
     });
