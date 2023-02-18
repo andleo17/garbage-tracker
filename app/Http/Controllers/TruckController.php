@@ -86,7 +86,16 @@ class TruckController extends Controller
    */
   public function update(UpdateTruckRequest $request, Truck $truck)
   {
-    //
+    $truck->licensePlate = $request->licensePlate;
+    $truck->state = $request->state;
+    $truck->route = $request->route;
+
+    if ($request->user_id) $truck->user_id = $request->user_id;
+    if ($request->zone_id) $truck->zone_id = $request->zone_id;
+
+    $truck->save();
+
+    return redirect()->route('admin.trucks.index');
   }
 
   /**

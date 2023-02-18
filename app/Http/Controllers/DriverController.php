@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\TruckLocationChange;
 use App\Models\Truck;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use Symfony\Contracts\EventDispatcher\Event;
 
 class DriverController extends Controller
 {
@@ -26,6 +28,8 @@ class DriverController extends Controller
     $truck->user_id = $request->user()->id;
     $truck->save();
 
+    broadcast(new TruckLocationChange($truck));
+
     return redirect()->route('driver.location');
   }
 
@@ -34,13 +38,17 @@ class DriverController extends Controller
     $truck->location = $request->location;
     $truck->save();
 
-    return;
+    broadcast(new TruckLocationChange($truck));
+
+    return response()->json(['message' => 'ok']);
   }
 
   public function destroy(Truck $truck)
   {
     $truck->user_id = null;
     $truck->save();
+
+    broadcast(new TruckLocationChange($truck));
 
     return redirect()->route('driver.location');
   }

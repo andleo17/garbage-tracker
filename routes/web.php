@@ -24,8 +24,10 @@ Route::get('not-ready', function () {
 })->name('app-not-ready');
 
 Route::get('/', function () {
-  $zones = Zone::with('trucks')->get();
-  if ($zones->count() == 0) return redirect()->route('app-not-ready');
+  if (Zone::count() == 0) return redirect()->route('app-not-ready');
+  $zones = Zone::with(['trucks' => function ($query) {
+    $query->has('user');
+  }])->get();
   return Inertia::render('Main', ['zones' => $zones]);
 });
 
