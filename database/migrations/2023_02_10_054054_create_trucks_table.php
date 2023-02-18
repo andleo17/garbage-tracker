@@ -21,7 +21,7 @@ return new class extends Migration
       $table->boolean('state')->default(true);
       $table->timestamps();
       $table->foreignId('zone_id')->nullable()->constrained();
-      $table->foreignId('user_id')->nullable()->constrained();
+      $table->foreignId('user_id')->nullable()->unique()->constrained();
     });
   }
 

@@ -57,4 +57,9 @@ class User extends Authenticatable
       get: fn ($value, $attributes) => "{$attributes['name']} {$attributes['lastname']}"
     );
   }
+
+  public function truck()
+  {
+    return $this->hasOne(Truck::class);
+  }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DriverController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Models\Zone;
@@ -33,6 +34,12 @@ Route::middleware('auth')->group(function () {
   Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
   Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
   Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+  Route::get('driver', [DriverController::class, 'index'])->name('driver.location');
+  Route::get('driver/truck', [DriverController::class, 'edit'])->name('driver.truck.edit');
+  Route::put('driver/truck/{truck}', [DriverController::class, 'update'])->name('driver.truck.update');
+  Route::delete('driver/truck/{truck}', [DriverController::class, 'destroy'])->name('driver.truck.destroy');
+  Route::put('driver/truck/{truck}/location', [DriverController::class, 'updatePosition'])->name('driver.truck.location');
 });
 
 require __DIR__ . '/auth.php';

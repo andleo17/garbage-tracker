@@ -38,8 +38,8 @@ function Index({ auth, trucks }: any) {
                   {z.id}
                 </Table.Cell>
                 <Table.Cell>{z.licensePlate}</Table.Cell>
-                <Table.Cell>{z.zone.name}</Table.Cell>
-                <Table.Cell>{z.user.fullname}</Table.Cell>
+                <Table.Cell>{z.zone?.name || "Sin zona asignada"}</Table.Cell>
+                <Table.Cell>{z.user?.fullname || "Sin conductor"}</Table.Cell>
                 <Table.Cell>
                   <Link
                     href={route("admin.trucks.edit", z.id)}

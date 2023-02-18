@@ -37,16 +37,21 @@ async function runSnapToRoad(polyline: google.maps.Polyline) {
 }
 
 function TruckForm({ truck, zones, drivers }: TruckProps) {
-  const { data, setData, post, processing, errors, put } = useForm({
+  const { data, setData, post, processing, errors, put, transform } = useForm({
     licensePlate: truck?.licensePlate || "",
     route: truck?.route || [],
     state: truck?.state || true,
-    zone_id: truck?.zone_id || "-1",
-    user_id: truck?.user_id || "-1",
+    zone_id: truck?.zone_id || -1,
+    user_id: truck?.user_id || -1,
   });
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
+    transform((d) => ({
+      ...d,
+      zone_id: d.zone_id !== -1 ? d.zone_id : null,
+      user_id: d.user_id !== -1 ? d.user_id : null,
+    }));
     if (truck) {
       put(route("admin.trucks.update", { id: truck.id }));
     } else {
@@ -104,9 +109,7 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
           onChange={(e) => setData("zone_id", e.target.value)}
           required
         >
-          <option value="-1" disabled>
-            Selecciona una zona
-          </option>
+          <option value="-1">Selecciona una zona</option>
           {zones.map((z) => (
             <option value={z.id} key={z.id}>
               {z.name}
@@ -121,12 +124,10 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
         <Select
           id="user_id"
           value={data.user_id}
-          onChange={(e) => setData("user_id", e.target.value)}
+          onChange={(e) => setData("user_id", Number(e.target.value))}
           required
         >
-          <option value="-1" disabled>
-            Selecciona un usuario
-          </option>
+          <option value="-1">Selecciona un usuario</option>
           {drivers.map((d) => (
             <option value={d.id} key={d.id}>
               {d.lastname}, {d.name}

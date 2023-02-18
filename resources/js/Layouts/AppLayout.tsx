@@ -33,7 +33,7 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                 </span>
               </Dropdown.Header>
               <Dropdown.Item icon={DriverIcon}>
-                <Link href="/driver" className="ml-2 w-full">
+                <Link href={route("driver.location")} className="ml-2 w-full">
                   Conductor
                 </Link>
               </Dropdown.Item>

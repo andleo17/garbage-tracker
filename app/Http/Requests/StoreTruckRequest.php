@@ -27,9 +27,9 @@ class StoreTruckRequest extends FormRequest
     return [
       'licensePlate' => 'string|required|unique:' . Truck::class,
       'route' => 'array|required',
-      // 'state' => 'boolean|required',
-      'zone_id' => 'required',
-      'user_id' => 'required'
+      'state' => 'boolean|required',
+      'zone_id' => 'nullable|numeric',
+      'user_id' => 'nullable|numeric'
     ];
   }
 }
