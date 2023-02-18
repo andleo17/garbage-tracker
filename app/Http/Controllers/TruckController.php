@@ -45,12 +45,10 @@ class TruckController extends Controller
 
     $truck->licensePlate = $request->licensePlate;
     $truck->state = $request->state;
-    $truck->route = new LineString(array_map(function ($p) {
-      return new Point($p['lat'], $p['lng']);
-    }, $request->route));
+    $truck->route = $request->route;
 
-    if ($truck->user_id)  $truck->user_id = $request->user_id;
-    if ($truck->zone_id)    $truck->zone_id = $request->zone_id;
+    if ($truck->user_id) $truck->user_id = $request->user_id;
+    if ($truck->zone_id) $truck->zone_id = $request->zone_id;
 
     $truck->save();
 

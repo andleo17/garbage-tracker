@@ -19,10 +19,14 @@ use Inertia\Inertia;
 |
 */
 
+Route::get('not-ready', function () {
+  return Inertia::render('AppNotReady');
+})->name('app-not-ready');
+
 Route::get('/', function () {
-  $zones = Zone::all();
-  if ($zones->count() == 0) return Inertia::render('AppNotReady');
-  return Inertia::render('Main', ['zones' => Zone::all()]);
+  $zones = Zone::with('trucks')->get();
+  if ($zones->count() == 0) return redirect()->route('app-not-ready');
+  return Inertia::render('Main', ['zones' => $zones]);
 });
 
 Route::get('/dashboard', function () {

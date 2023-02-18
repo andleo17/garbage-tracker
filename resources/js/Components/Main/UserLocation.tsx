@@ -6,7 +6,9 @@ interface UserLocationProps {
 }
 
 function UserLocation({ map }: UserLocationProps) {
-  const location = useLocation();
+  const { location } = useLocation();
+
+  if (!location) return null;
 
   return (
     <Marker

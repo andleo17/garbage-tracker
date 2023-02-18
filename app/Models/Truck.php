@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Grimzy\LaravelMysqlSpatial\Eloquent\SpatialTrait;
+use Grimzy\LaravelMysqlSpatial\Types\LineString;
 use Grimzy\LaravelMysqlSpatial\Types\Point;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,16 +21,18 @@ class Truck extends Model
     'route'
   ];
 
-  public function getRouteAttribute($value)
+  protected function route(): Attribute
   {
-    $coordinates = [];
-    $pointCoordinates = $value->jsonSerialize()->getCoordinates();
-
-    foreach ($pointCoordinates as $point) {
-      array_push($coordinates, ['lat' => $point[1], 'lng' => $point[0]]);
-    }
-
-    return $coordinates;
+    return Attribute::make(
+      get: fn ($value) => array_map(
+        fn ($point) => (['lat' => $point[1], 'lng' => $point[0]]),
+        $value->jsonSerialize()->getCoordinates()
+      ),
+      set: fn ($value) => new LineString(array_map(
+        fn ($p) => new Point($p['lat'], $p['lng']),
+        $value
+      ))
+    );
   }
 
   protected function location(): Attribute

@@ -1,6 +1,8 @@
 import ReportForm from "@/Components/Main/ReportForm";
+import UserLocation from "@/Components/Main/UserLocation";
 import ZoneArea from "@/Components/Main/ZoneArea";
 import ZonePicker from "@/Components/Main/ZonePicker";
+import ZoneTrucks from "@/Components/Main/ZoneTrucks";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import { ZonePickerProvider } from "@/Hooks/UseZonePicker";
 import AppLayout from "@/Layouts/AppLayout";
@@ -24,6 +26,8 @@ export default function Main(props: any) {
               mapTypeControl={false}
             >
               <ZoneArea />
+              <ZoneTrucks />
+              <UserLocation />
             </Map>
           </MapWrapper>
         </main>

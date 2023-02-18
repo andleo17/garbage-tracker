@@ -44,9 +44,7 @@ class ZoneController extends Controller
 
     $zone->name = $request->name;
     $zone->state = $request->state;
-    $zone->area = new Polygon([new LineString(array_map(function ($p) {
-      return new Point($p['lat'], $p['lng']);
-    }, $request->area))]);
+    $zone->area = $request->area;
 
     $zone->save();
 
@@ -86,9 +84,7 @@ class ZoneController extends Controller
   {
     $zone->name = $request->name;
     $zone->state = $request->state;
-    $zone->area = new Polygon([new LineString(array_map(function ($p) {
-      return new Point($p['lat'], $p['lng']);
-    }, $request->area))]);
+    $zone->area = $request->area;
 
     $zone->save();
 
