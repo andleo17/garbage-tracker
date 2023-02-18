@@ -2,7 +2,7 @@
 {
   "name": "Laravel development",
   "dockerComposeFile": [
-    "../docker-compose.yml"
+    "../docker-compose.dev.yml"
   ],
   "service": "laravel.test",
   "workspaceFolder": "/var/www/html",
