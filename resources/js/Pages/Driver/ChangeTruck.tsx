@@ -1,10 +1,12 @@
+import Modal from "@/Components/Modal";
 import SearchIcon from "@/Icons/SearchIcon";
 import AppLayout from "@/Layouts/AppLayout";
 import { Head, useForm } from "@inertiajs/react";
-import { Button, Label, Modal, TextInput } from "flowbite-react";
+import { Button, Label, TextInput } from "flowbite-react";
 import { FormEventHandler, useEffect, useState } from "react";
 
 function ChangeTruck({ auth, trucks }: any) {
+  const [isOpen, setOpen] = useState(false);
   const [searchFilter, setSearchFilter] = useState("");
   const [filteredTrucks, setFilteredTrucks] = useState(trucks);
   const { data, setData, put } = useForm({
@@ -47,9 +49,10 @@ function ChangeTruck({ auth, trucks }: any) {
               className="px-4 py-2 border rounded-lg my-2 bg-white dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 dark:border-gray-600 border-gray-200 cursor-pointer"
               data-modal-target="popup-modal"
               data-modal-show="popup-modal"
-              onClick={() =>
-                setData({ truckId: t.id, licensePlate: t.licensePlate })
-              }
+              onClick={() => {
+                setOpen(true);
+                setData({ truckId: t.id, licensePlate: t.licensePlate });
+              }}
             >
               <span>{t.licensePlate}</span>
               <p className="font-semibold">
@@ -59,30 +62,29 @@ function ChangeTruck({ auth, trucks }: any) {
           ))}
         </ul>
       </main>
-      <Modal id="popup-modal" popup>
-        <Modal.Header />
-        <Modal.Body>
-          <div className="text-center">
-            <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-              ¿Estás seguro de cambiar a este camión?
-            </h3>
-            <p>{data.licensePlate}</p>
-            <div className="flex justify-center gap-4">
-              <form onSubmit={handleSubmit}>
-                <Button
-                  color="success"
-                  type="submit"
-                  data-modal-hide="popup-modal"
-                >
-                  Sí, seguro
-                </Button>
-              </form>
-              <Button color="gray" data-modal-hide="popup-modal">
-                No, cancelar
+      <Modal show={isOpen} onClose={() => setOpen(false)} maxWidth="md">
+        <div className="text-center py-4 px-3">
+          <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+            ¿Estás seguro de cambiar a este camión?
+          </h3>
+          <p className="text-black dark:text-white font-bold mb-6">
+            {data.licensePlate}
+          </p>
+          <div className="flex justify-center gap-4">
+            <form onSubmit={handleSubmit}>
+              <Button
+                color="success"
+                type="submit"
+                data-modal-hide="popup-modal"
+              >
+                Sí, seguro
               </Button>
-            </div>
+            </form>
+            <Button color="gray" data-modal-hide="popup-modal">
+              No, cancelar
+            </Button>
           </div>
-        </Modal.Body>
+        </div>
       </Modal>
     </AppLayout>
   );

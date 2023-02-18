@@ -2,7 +2,6 @@ import NavLink from "@/Components/Common/NavLink";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, Link } from "@inertiajs/react";
 import { Table } from "flowbite-react";
-import { Method } from "@inertiajs/core";
 
 const UserRole: Record<string, string> = {
   Citizen: "Ciudadano",
@@ -60,7 +59,7 @@ function Index({ auth, users }: any) {
                   <Link
                     href={route("admin.users.destroy", u.id)}
                     className="font-medium text-red-600 hover:underline dark:text-red-500"
-                    method={Method.DELETE}
+                    method={"delete"}
                     as="button"
                   >
                     Eliminar

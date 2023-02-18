@@ -2,7 +2,6 @@ import NavLink from "@/Components/Common/NavLink";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, Link } from "@inertiajs/react";
 import { Table } from "flowbite-react";
-import { Method } from "@inertiajs/core";
 
 function Index({ auth, zones }: any) {
   return (
@@ -48,7 +47,7 @@ function Index({ auth, zones }: any) {
                   <Link
                     href={route("admin.zones.destroy", z.id)}
                     className="font-medium text-red-600 hover:underline dark:text-red-500"
-                    method={Method.DELETE}
+                    method={"delete"}
                     as="button"
                   >
                     Eliminar

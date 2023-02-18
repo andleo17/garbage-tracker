@@ -4,7 +4,6 @@ import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
 import { Link } from "@inertiajs/react";
-import { Method } from "@inertiajs/core";
 
 export default function Authenticated({ auth, header, children }: any) {
   const [showingNavigationDropdown, setShowingNavigationDropdown] =
@@ -65,7 +64,7 @@ export default function Authenticated({ auth, header, children }: any) {
                     </Dropdown.Link>
                     <Dropdown.Link
                       href={route("logout")}
-                      method={Method.POST}
+                      method={"post"}
                       as="button"
                     >
                       Log Out

@@ -2,11 +2,12 @@ import ReactDOMServer from "react-dom/server";
 import { createInertiaApp } from "@inertiajs/react";
 import createServer from "@inertiajs/react/server";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
-import ZiggyRoute from "ziggy-js";
+import route from "ziggy-js";
+import { Page } from "@inertiajs/core";
 
 const appName = process.env.APP_NAME || "Laravel";
 
-createServer((page) => {
+createServer((page: Page<any>) => {
   return createInertiaApp({
     render: ReactDOMServer.renderToString,
     page,
@@ -17,7 +18,11 @@ createServer((page) => {
         import.meta.glob("./Pages/**/*.tsx")
       ),
     setup: ({ App, props }) => {
-      globalThis.route = ZiggyRoute;
+      globalThis.route = (name, params, absolute) =>
+        route(name, params, absolute, {
+          ...page.props.ziggy,
+          location: new URL(page.props.ziggy.location),
+        });
 
       return <App {...props} />;
     },

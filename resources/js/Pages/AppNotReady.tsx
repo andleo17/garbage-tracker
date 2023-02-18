@@ -1,7 +1,6 @@
 import NavLink from "@/Components/Common/NavLink";
 import AppLayout from "@/Layouts/AppLayout";
 import { Head } from "@inertiajs/react";
-import { Button } from "flowbite-react";
 
 function AppNotReady(props: any) {
   return (

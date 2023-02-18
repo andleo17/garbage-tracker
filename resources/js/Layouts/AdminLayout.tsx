@@ -3,7 +3,6 @@ import Navbar from "@/Components/App/Navbar";
 import AdminIcon from "@/Icons/AdminIcon";
 import DriverIcon from "@/Icons/DriverIcon";
 import ToggleSidebarIcon from "@/Icons/ToggleSidebarIcon";
-import { Method } from "@inertiajs/core";
 import { Link } from "@inertiajs/react";
 import { Avatar, DarkThemeToggle, Dropdown, Flowbite } from "flowbite-react";
 import { PropsWithChildren } from "react";
@@ -55,7 +54,7 @@ function AdminLayout({ children, auth }: PropsWithChildren<any>) {
               </Dropdown.Item>
               <Dropdown.Divider />
               <Dropdown.Item>
-                <Link href={route("logout")} method={Method.POST} as="button">
+                <Link href={route("logout")} method={"post"} as="button">
                   Cerrar sesión
                 </Link>
               </Dropdown.Item>

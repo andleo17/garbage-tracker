@@ -2,10 +2,10 @@ import { Dialog, Transition } from "@headlessui/react";
 import { Fragment, PropsWithChildren } from "react";
 
 interface ModalProps {
-  show: boolean;
-  maxWidth: string;
-  closeable: boolean;
-  onClose: () => void;
+  show?: boolean;
+  maxWidth?: string;
+  closeable?: boolean;
+  onClose?: () => void;
 }
 
 export default function Modal({

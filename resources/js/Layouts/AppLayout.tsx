@@ -1,7 +1,6 @@
 import Navbar from "@/Components/App/Navbar";
 import AdminIcon from "@/Icons/AdminIcon";
 import DriverIcon from "@/Icons/DriverIcon";
-import { Method } from "@inertiajs/core";
 import { Link } from "@inertiajs/react";
 import {
   Avatar,
@@ -32,21 +31,36 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                   {auth.user.email}
                 </span>
               </Dropdown.Header>
-              <Dropdown.Item icon={DriverIcon}>
-                <Link href={route("driver.location")} className="ml-2 w-full">
-                  Conductor
-                </Link>
-              </Dropdown.Item>
-              <Dropdown.Item icon={AdminIcon} className="p-0">
-                <Link href={route("admin.dashboard")} className="ml-2 w-full">
-                  Admin
-                </Link>
-              </Dropdown.Item>
-              <Dropdown.Divider />
+              {auth.user.role === "Driver" && (
+                <>
+                  <Dropdown.Item icon={DriverIcon}>
+                    <Link
+                      href={route("driver.location")}
+                      className="ml-2 w-full"
+                    >
+                      Conductor
+                    </Link>
+                  </Dropdown.Item>
+                  <Dropdown.Divider />
+                </>
+              )}
+              {auth.user.role === "Admin" && (
+                <>
+                  <Dropdown.Item icon={AdminIcon} className="p-0">
+                    <Link
+                      href={route("admin.dashboard")}
+                      className="ml-2 w-full"
+                    >
+                      Admin
+                    </Link>
+                  </Dropdown.Item>
+                  <Dropdown.Divider />
+                </>
+              )}
               <Dropdown.Item>
                 <Link
                   href={route("logout")}
-                  method={Method.POST}
+                  method={"post"}
                   as="button"
                   className="w-full text-start"
                 >

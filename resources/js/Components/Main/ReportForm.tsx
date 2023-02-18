@@ -4,11 +4,11 @@ import {
   Button,
   FileInput,
   Label,
-  Modal,
   Textarea,
   ToggleSwitch,
 } from "flowbite-react";
 import { FormEventHandler, useEffect, useState } from "react";
+import Modal from "../Modal";
 
 interface ReportFormProps {
   auth: any;
@@ -50,9 +50,8 @@ function ReportForm({ auth }: ReportFormProps) {
       >
         Reportar incidente
       </Button>
-      <Modal show={isOpen} popup={true} onClose={() => setOpen(false)}>
-        <Modal.Header />
-        <Modal.Body>
+      <Modal show={isOpen} onClose={() => setOpen(false)}>
+        <div className="py-8">
           {auth.user ? (
             <form onSubmit={handleSubmit}>
               <div className="space-y-6 px-6 pb-4 sm:pb-6 lg:px-8 xl:pb-8">
@@ -116,7 +115,7 @@ function ReportForm({ auth }: ReportFormProps) {
               Debes iniciar sesión para realizar reportes.
             </p>
           )}
-        </Modal.Body>
+        </div>
       </Modal>
     </>
   );
