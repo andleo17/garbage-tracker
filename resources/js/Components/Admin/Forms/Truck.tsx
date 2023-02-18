@@ -44,7 +44,6 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
     zone_id: truck?.zone_id || -1,
     user_id: truck?.user_id || -1,
   });
-  console.log(data);
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
@@ -96,7 +95,7 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
           type="text"
           placeholder="ABC-123"
           value={data.licensePlate}
-          onChange={(e) => setData("licensePlate", Number(e.target.value))}
+          onChange={(e) => setData("licensePlate", e.target.value)}
           required
         />
       </div>
