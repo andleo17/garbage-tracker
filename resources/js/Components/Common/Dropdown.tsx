@@ -76,31 +76,29 @@ const Content = ({
   }
 
   return (
-    <>
-      <Transition
-        as={React.Fragment}
-        show={open}
-        enter="transition ease-out duration-200"
-        enterFrom="transform opacity-0 scale-95"
-        enterTo="transform opacity-100 scale-100"
-        leave="transition ease-in duration-75"
-        leaveFrom="transform opacity-100 scale-100"
-        leaveTo="transform opacity-0 scale-95"
+    <Transition
+      as={React.Fragment}
+      show={open}
+      enter="transition ease-out duration-200"
+      enterFrom="transform opacity-0 scale-95"
+      enterTo="transform opacity-100 scale-100"
+      leave="transition ease-in duration-75"
+      leaveFrom="transform opacity-100 scale-100"
+      leaveTo="transform opacity-0 scale-95"
+    >
+      <div
+        className={`absolute z-50 mt-2 rounded-md shadow-lg ${alignmentClasses} ${widthClasses}`}
+        onClick={() => setOpen(false)}
       >
         <div
-          className={`absolute z-50 mt-2 rounded-md shadow-lg ${alignmentClasses} ${widthClasses}`}
-          onClick={() => setOpen(false)}
+          className={
+            `rounded-md ring-1 ring-black ring-opacity-5 ` + contentClasses
+          }
         >
-          <div
-            className={
-              `rounded-md ring-1 ring-black ring-opacity-5 ` + contentClasses
-            }
-          >
-            {children}
-          </div>
+          {children}
         </div>
-      </Transition>
-    </>
+      </div>
+    </Transition>
   );
 };
 
@@ -108,12 +106,14 @@ interface DropdownLinkProps {
   href: string;
   method?: Method;
   as?: string;
+  icon?: React.FC<React.SVGProps<SVGSVGElement>>;
 }
 
 const DropdownLink = ({
   href,
   method,
   as,
+  icon,
   children,
 }: React.PropsWithChildren<DropdownLinkProps>) => {
   return (
@@ -121,8 +121,9 @@ const DropdownLink = ({
       href={href}
       method={method}
       as={as}
-      className="block w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out"
+      className="flex gap-2 w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out"
     >
+      {icon && icon(null)}
       {children}
     </Link>
   );

@@ -49,14 +49,11 @@ export default function Map({
   );
 }
 
-export function MapWrapper({
-  children,
-  libraries = ["marker"],
-}: PropsWithChildren<Omit<WrapperProps, "apiKey">>) {
+export function MapWrapper({ children }: PropsWithChildren) {
   return (
     <Wrapper
       apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
-      libraries={libraries}
+      libraries={["drawing", "marker"]}
     >
       {children}
     </Wrapper>

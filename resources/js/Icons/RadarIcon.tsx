@@ -50,8 +50,8 @@ function RadarIcon() {
 
   return (
     <svg
-      className="w-80 h-80"
-      viewBox="0 0 24 24"
+      className="w-80 h-48"
+      viewBox="0 9.5 24 5"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       ref={iconRef}

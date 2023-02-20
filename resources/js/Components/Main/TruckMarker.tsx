@@ -8,8 +8,6 @@ interface TruckMarkerOptions {
 export default function TruckMarker({ truck, map }: TruckMarkerOptions) {
   return (
     <Marker
-      // displayHTML={truck.licensePlate}
-      // position={truck.location}
       icon={{
         url: "https://cdn-icons-png.flaticon.com/512/1166/1166009.png",
         scaledSize: new google.maps.Size(32, 32),

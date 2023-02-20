@@ -8,7 +8,7 @@ import {
   ToggleSwitch,
 } from "flowbite-react";
 import { FormEventHandler, useEffect, useState } from "react";
-import Modal from "../Modal";
+import Modal from "@/Components/Common/Modal";
 
 interface ReportFormProps {
   auth: any;

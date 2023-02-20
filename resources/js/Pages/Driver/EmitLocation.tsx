@@ -43,14 +43,14 @@ function EmitLocation({ auth, truck }: any) {
   return (
     <AppLayout auth={auth}>
       <Head title="Emitiendo ubicación" />
-      <main className="container mx-auto p-4 sm:px-0 flex flex-col h-full items-center">
+      <div className="text-center h-full flex flex-col items-center">
         <span className="font-semibold">Hola de nuevo</span>
         <h1 className="font-bold text-xl text-gray-900 dark:text-gray-400">
           {auth.user.fullname}
         </h1>
         <Link
           href={route("driver.truck.edit")}
-          className="w-max my-5 font-bold text-4xl text-gray-900 dark:text-gray-400 border rounded px-4 py-2 dark:bg-slate-800 dark:hover:bg-slate-200 dark:hover:text-gray-900 bg-slate-400 hover:bg-slate-600 hover:text-white"
+          className="my-5 font-bold text-sm sm:text-4xl text-gray-900 dark:text-gray-400 border rounded px-4 py-2 dark:bg-slate-800 dark:hover:bg-slate-200 dark:hover:text-gray-900 bg-slate-400 hover:bg-slate-600 hover:text-white"
         >
           {truck ? truck.licensePlate : "Selecciona un camión para empezar"}
         </Link>
@@ -60,16 +60,16 @@ function EmitLocation({ auth, truck }: any) {
               <RadarIcon />
             </button>
             {progress > 0 && (
-              <div className="h-5 w-full">
+              <div className="h-5 w-full mt-3">
                 <Progress progress={progress} size="md" color="dark" />
               </div>
             )}
             <p>Estamos enviando tu ubicacíon a todos los ciudadanos</p>
           </div>
         )}
-      </main>
+      </div>
       {truck && (
-        <footer className="bg-red-900 text-white p-3 text-center md:text-base sm:text-sm text-xs">
+        <footer className="absolute bottom-0 left-0 right-0 bg-red-900 text-white p-3 text-center md:text-base sm:text-sm text-xs">
           Recuerda mantener encendida la pantalla en esta ventana para que
           funcione correctamente
         </footer>

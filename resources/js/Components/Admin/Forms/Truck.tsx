@@ -113,7 +113,7 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
             Marca en el mapa la ruta que seguirá el camión.
           </span>
         </div>
-        <MapWrapper libraries={["drawing"]}>
+        <MapWrapper>
           <Map
             zoom={15}
             center={{ lat: -6.760066320973773, lng: -79.83479314628848 }}

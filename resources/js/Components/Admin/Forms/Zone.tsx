@@ -65,7 +65,7 @@ function ZoneForm({ zone }: ZoneFormProps) {
             Marca en el mapa los puntos que generan el área
           </span>
         </div>
-        <MapWrapper libraries={["drawing"]}>
+        <MapWrapper>
           <Map
             zoom={15}
             center={{ lat: -6.760066320973773, lng: -79.83479314628848 }}

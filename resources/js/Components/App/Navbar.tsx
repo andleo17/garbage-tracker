@@ -1,28 +1,27 @@
-import { Navbar as FBNavbar } from "flowbite-react";
+import { Link } from "@inertiajs/react";
 import { PropsWithChildren } from "react";
 
 interface NavbarProps {
-  appName: string;
   sideBarButton?: JSX.Element;
 }
 
-function Navbar({
-  appName,
-  children,
-  sideBarButton,
-}: PropsWithChildren<NavbarProps>) {
+function Navbar({ children, sideBarButton }: PropsWithChildren<NavbarProps>) {
   return (
-    <FBNavbar fluid={true} className="w-full">
-      <div className="flex items-center gap-3">
-        {sideBarButton}
-        <FBNavbar.Brand href="/">
-          <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">
-            {appName}
-          </span>
-        </FBNavbar.Brand>
+    <nav className="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+      <div className="px-3 py-3 lg:px-5 lg:pl-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center justify-start">
+            {sideBarButton}
+            <Link href={route("index")} className="ml-2">
+              <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white">
+                {import.meta.env.VITE_APP_NAME}
+              </span>
+            </Link>
+          </div>
+          <div className="flex items-center gap-0 sm:gap-2">{children}</div>
+        </div>
       </div>
-      <div className="flex md:order-2 gap-2">{children}</div>
-    </FBNavbar>
+    </nav>
   );
 }
 

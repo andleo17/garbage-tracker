@@ -1,6 +1,6 @@
 import { ZonePickerContext } from "@/Hooks/UseZonePicker";
-import { Select } from "flowbite-react";
 import { ChangeEventHandler, useContext } from "react";
+import Select from "../Common/Forms/Select";
 
 interface ZonePickerProps {
   zones: any[];
@@ -16,9 +16,9 @@ export default function ZonePicker({ zones }: ZonePickerProps) {
   return (
     <Select onChange={handleChange}>
       {zones.map((z) => (
-        <option key={z.id} value={z.id}>
+        <Select.Item key={z.id} value={z.id}>
           {z.name}
-        </option>
+        </Select.Item>
       ))}
     </Select>
   );

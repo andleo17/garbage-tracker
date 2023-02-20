@@ -1,4 +1,4 @@
-import { createContext, PropsWithChildren, useEffect, useState } from "react";
+import { createContext, PropsWithChildren, useState } from "react";
 
 interface ZonePickerProviderProps {
   zones: any[];
@@ -32,7 +32,6 @@ export function ZonePickerProvider({
       (t: any) => t.id === truck.id
     );
     if (currentTruckIndex !== -1) {
-      console.log(truck.user_id);
       if (truck.user_id) {
         newTrucks[currentTruckIndex].location = truck.location;
 
