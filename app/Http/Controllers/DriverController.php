@@ -19,6 +19,7 @@ class DriverController extends Controller
 
   public function edit()
   {
+    if (Auth::user()->truck !== null) return redirect()->route('driver.location');
     $trucks = Truck::doesntHave('user')->get();
     return Inertia::render('Driver/ChangeTruck', ['trucks' => $trucks]);
   }
