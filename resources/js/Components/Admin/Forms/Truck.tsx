@@ -4,36 +4,12 @@ import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Polyline from "@/Components/Maps/Polyline";
 import { useForm } from "@inertiajs/react";
 import { Button, Label, Select, TextInput, ToggleSwitch } from "flowbite-react";
-import { FormEventHandler, useEffect, useState } from "react";
+import { FormEventHandler, useEffect } from "react";
 
 interface TruckProps {
   truck?: any;
   zones: any[];
   drivers: any[];
-}
-
-async function runSnapToRoad(polyline: google.maps.Polyline) {
-  const path = polyline.getPath();
-  const pathValues = [];
-
-  for (let i = 0; i < path.getLength(); i++) {
-    pathValues.push(path.getAt(i).toUrlValue());
-  }
-
-  const { data } = await axios.get(
-    "https://roads.googleapis.com/v1/snapToRoads",
-    {
-      params: {
-        interpolate: true,
-        key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
-        path: pathValues.join("|"),
-      },
-    }
-  );
-
-  return data.snappedPoints.map((p: any) =>
-    new google.maps.LatLng(p.location.latitude, p.location.longitude).toJSON()
-  );
 }
 
 function TruckForm({ truck, zones, drivers }: TruckProps) {
@@ -70,15 +46,10 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
 
   async function handlePolygonComplete(e: any) {
     if (e.type === "polyline") {
-      let path = [];
-      try {
-        path = await runSnapToRoad(e.overlay);
-      } catch (error) {
-        path = e.overlay
-          .getPath()
-          .getArray()
-          .map((p: any) => ({ lat: p.lat(), lng: p.lng() }));
-      }
+      const path = e.overlay
+        .getPath()
+        .getArray()
+        .map((p: any) => ({ lat: p.lat(), lng: p.lng() }));
       setData("route", path);
       e.overlay.setMap(null);
     }
