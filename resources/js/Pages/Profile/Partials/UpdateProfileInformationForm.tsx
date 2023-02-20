@@ -1,7 +1,7 @@
-import InputError from "@/Components/Common/InputError";
-import InputLabel from "@/Components/Common/InputLabel";
+import InputError from "@/Components/Common/Forms/ErrorMessage";
+import InputLabel from "@/Components/Common/Forms/Label";
 import PrimaryButton from "@/Components/Common/PrimaryButton";
-import TextInput from "@/Components/Common/TextInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
 import { Link, useForm, usePage } from "@inertiajs/react";
 import { Transition } from "@headlessui/react";
 

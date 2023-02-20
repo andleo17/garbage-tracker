@@ -1,6 +1,6 @@
 import { ZonePickerContext } from "@/Hooks/UseZonePicker";
 import { ChangeEventHandler, useContext } from "react";
-import Select from "../Common/Forms/Select";
+import SelectInput from "../Common/Forms/SelectInput";
 
 interface ZonePickerProps {
   zones: any[];
@@ -14,12 +14,12 @@ export default function ZonePicker({ zones }: ZonePickerProps) {
   };
 
   return (
-    <Select onChange={handleChange}>
+    <SelectInput onChange={handleChange}>
       {zones.map((z) => (
-        <Select.Item key={z.id} value={z.id}>
+        <SelectInput.Item key={z.id} value={z.id}>
           {z.name}
-        </Select.Item>
+        </SelectInput.Item>
       ))}
-    </Select>
+    </SelectInput>
   );
 }

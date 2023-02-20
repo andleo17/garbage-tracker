@@ -1,7 +1,5 @@
-import { Transition } from "@headlessui/react";
 import { Link } from "@inertiajs/react";
-import {
-  Fragment,
+import React, {
   PropsWithChildren,
   createContext,
   useContext,
@@ -70,7 +68,7 @@ function Content({ children }: PropsWithChildren) {
       </aside>
       {open && (
         <div
-          className="fixed inset-0 z-30 opacity-80 bg-gray-600"
+          className="fixed inset-0 z-30 bg-gray-800 bg-opacity-70"
           onClick={() => setOpen(false)}
         />
       )}

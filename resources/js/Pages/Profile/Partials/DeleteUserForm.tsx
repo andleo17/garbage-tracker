@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import DangerButton from "@/Components/Common/DangerButton";
-import InputError from "@/Components/Common/InputError";
-import InputLabel from "@/Components/Common/InputLabel";
+import InputError from "@/Components/Common/Forms/ErrorMessage";
+import InputLabel from "@/Components/Common/Forms/Label";
 import Modal from "@/Components/Common/Modal";
 import SecondaryButton from "@/Components/Common/SecondaryButton";
-import TextInput from "@/Components/Common/TextInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
 import { useForm } from "@inertiajs/react";
 
 export default function DeleteUserForm({ className }) {

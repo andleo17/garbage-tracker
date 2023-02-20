@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import Checkbox from "@/Components/Common/Checkbox";
 import GuestLayout from "@/Layouts/GuestLayout";
-import InputError from "@/Components/Common/InputError";
-import InputLabel from "@/Components/Common/InputLabel";
+import InputError from "@/Components/Common/Forms/ErrorMessage";
+import InputLabel from "@/Components/Common/Forms/Label";
 import PrimaryButton from "@/Components/Common/PrimaryButton";
-import TextInput from "@/Components/Common/TextInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
 import { Head, Link, useForm } from "@inertiajs/react";
 
 interface LoginProps {

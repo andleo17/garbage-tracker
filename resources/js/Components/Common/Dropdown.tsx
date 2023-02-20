@@ -38,10 +38,7 @@ const Trigger = ({ children }: React.PropsWithChildren) => {
       <div onClick={toggleOpen}>{children}</div>
 
       {open && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => setOpen(false)}
-        ></div>
+        <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
       )}
     </>
   );

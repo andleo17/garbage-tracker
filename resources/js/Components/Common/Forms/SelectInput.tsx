@@ -1,4 +1,6 @@
 import { PropsWithChildren } from "react";
+import Label from "./Label";
+import ErrorMessage from "./ErrorMessage";
 
 function Item(
   props: PropsWithChildren<React.OptionHTMLAttributes<HTMLOptionElement>>
@@ -6,7 +8,7 @@ function Item(
   return <option value={props.value}>{props.children}</option>;
 }
 
-function Select({
+function SelectInput({
   labelText,
   inline = false,
   errors,
@@ -17,14 +19,7 @@ function Select({
 >) {
   return (
     <div className={inline ? "flex items-center gap-2" : undefined}>
-      {labelText && (
-        <label
-          htmlFor={props.id}
-          className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
-        >
-          {labelText}
-        </label>
-      )}
+      {labelText && <Label htmlFor={props.id} value={labelText} />}
       <select
         {...props}
         name={props.id}
@@ -33,10 +28,11 @@ function Select({
       >
         {props.children}
       </select>
+      <ErrorMessage message={errors} />
     </div>
   );
 }
 
-Select.Item = Item;
+SelectInput.Item = Item;
 
-export default Select;
+export default SelectInput;

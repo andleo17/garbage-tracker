@@ -1,7 +1,7 @@
 import GuestLayout from "@/Layouts/GuestLayout";
-import InputError from "@/Components/Common/InputError";
+import InputError from "@/Components/Common/Forms/ErrorMessage";
 import PrimaryButton from "@/Components/Common/PrimaryButton";
-import TextInput from "@/Components/Common/TextInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
 import { Head, useForm } from "@inertiajs/react";
 
 interface ForgotPasswordProps {
