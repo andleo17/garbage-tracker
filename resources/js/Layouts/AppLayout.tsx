@@ -31,7 +31,7 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                   {auth.user.email}
                 </span>
               </Dropdown.Header>
-              {auth.user.role === "Driver" && (
+              {auth.user.role !== "Citizen" && (
                 <>
                   <Dropdown.Item icon={DriverIcon}>
                     <Link
@@ -41,7 +41,6 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                       Conductor
                     </Link>
                   </Dropdown.Item>
-                  <Dropdown.Divider />
                 </>
               )}
               {auth.user.role === "Admin" && (
@@ -54,9 +53,9 @@ function AppLayout({ children, auth }: PropsWithChildren<any>) {
                       Admin
                     </Link>
                   </Dropdown.Item>
-                  <Dropdown.Divider />
                 </>
               )}
+              {auth.user.role !== "Citizen" && <Dropdown.Divider />}
               <Dropdown.Item>
                 <Link
                   href={route("logout")}
