@@ -1,4 +1,5 @@
 import Modal from "@/Components/Common/Modal";
+import NavLink from "@/Components/Common/NavLink";
 import SearchIcon from "@/Icons/SearchIcon";
 import AppLayout from "@/Layouts/AppLayout";
 import { Head, useForm } from "@inertiajs/react";
@@ -26,6 +27,20 @@ function ChangeTruck({ auth, trucks }: any) {
     e.preventDefault();
     put(route("driver.truck.update", data.truckId));
   };
+
+  if (trucks.length === 0) {
+    return (
+      <AppLayout auth={auth}>
+        <Head title="Cambiar camión" />
+        <div className="flex flex-col items-center mt-5 gap-6">
+          <p className="font-bold text-2xl text-center">
+            Actualmente no hay camiones disponibles
+          </p>
+          <NavLink href={route("driver.location")}>Regresar</NavLink>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout auth={auth}>

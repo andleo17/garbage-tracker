@@ -52,13 +52,12 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         <div className="mb-4 font-medium text-sm text-green-600">{status}</div>
       )}
 
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className="space-y-4">
         <TextInput
           id="dni"
           type="text"
           labelText="DNI"
           value={data.dni}
-          className="mt-1 block w-full"
           autoComplete="username"
           onChange={onHandleChange}
           errors={errors.dni}
@@ -69,7 +68,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
           type="password"
           labelText="Contraseña"
           value={data.password}
-          className="mt-1 block w-full"
           autoComplete="current-password"
           onChange={onHandleChange}
           errors={errors.password}
