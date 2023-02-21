@@ -53,38 +53,27 @@ export default function Login({ status, canResetPassword }: LoginProps) {
       )}
 
       <form onSubmit={submit}>
-        <div>
-          <InputLabel forInput="dni" value="DNI" />
+        <TextInput
+          id="dni"
+          type="text"
+          labelText="DNI"
+          value={data.dni}
+          className="mt-1 block w-full"
+          autoComplete="username"
+          onChange={onHandleChange}
+          errors={errors.dni}
+        />
 
-          <TextInput
-            id="dni"
-            type="text"
-            name="dni"
-            value={data.dni}
-            className="mt-1 block w-full"
-            autoComplete="username"
-            isFocused={true}
-            handleChange={onHandleChange}
-          />
-
-          <InputError message={errors.dni} className="mt-2" />
-        </div>
-
-        <div className="mt-4">
-          <InputLabel forInput="password" value="Contraseña" />
-
-          <TextInput
-            id="password"
-            type="password"
-            name="password"
-            value={data.password}
-            className="mt-1 block w-full"
-            autoComplete="current-password"
-            handleChange={onHandleChange}
-          />
-
-          <InputError message={errors.password} className="mt-2" />
-        </div>
+        <TextInput
+          id="password"
+          type="password"
+          labelText="Contraseña"
+          value={data.password}
+          className="mt-1 block w-full"
+          autoComplete="current-password"
+          onChange={onHandleChange}
+          errors={errors.password}
+        />
 
         <div className="block mt-4">
           <label className="flex items-center">

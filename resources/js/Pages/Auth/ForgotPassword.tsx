@@ -48,11 +48,8 @@ export default function ForgotPassword({ status }: ForgotPasswordProps) {
           name="email"
           value={data.email}
           className="mt-1 block w-full"
-          isFocused={true}
-          handleChange={onHandleChange}
+          onChange={onHandleChange}
         />
-
-        <InputError message={errors.email} className="mt-2" />
 
         <div className="flex items-center justify-end mt-4">
           <PrimaryButton className="ml-4" processing={processing}>
