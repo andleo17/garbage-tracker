@@ -1,10 +1,11 @@
-import Area from "@/Components/Maps/Area";
+import SelectInput from "@/Components/Common/Forms/SelectInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Polyline from "@/Components/Maps/Polyline";
 import { useForm } from "@inertiajs/react";
-import { Button, Label, Select, TextInput, ToggleSwitch } from "flowbite-react";
-import { FormEventHandler, useEffect } from "react";
+import { Button, Label, ToggleSwitch } from "flowbite-react";
+import { FormEventHandler } from "react";
 
 interface TruckProps {
   truck?: any;
@@ -57,55 +58,46 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div>
-        <div className="mb-2 block">
-          <Label htmlFor="licensePlate" value="Placa de camión" />
-        </div>
-        <TextInput
-          id="licensePlate"
-          type="text"
-          placeholder="ABC-123"
-          value={data.licensePlate}
-          onChange={(e) => setData("licensePlate", e.target.value)}
-          required
-        />
-      </div>
-      <div>
-        <div className="mb-2 block">
-          <Label htmlFor="zone_id" value="Zona" />
-        </div>
-        <Select
-          id="zone_id"
-          value={data.zone_id}
-          onChange={(e) => setData("zone_id", Number(e.target.value))}
-          required
-        >
-          <option value="-1">Selecciona una zona</option>
-          {zones.map((z) => (
-            <option value={z.id} key={z.id}>
-              {z.name}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div>
-        <div className="mb-2 block">
-          <Label htmlFor="user_id" value="Chofer" />
-        </div>
-        <Select
-          id="user_id"
-          value={data.user_id}
-          onChange={(e) => setData("user_id", Number(e.target.value))}
-          required
-        >
-          <option value="-1">Selecciona un usuario</option>
-          {drivers.map((d) => (
-            <option value={d.id} key={d.id}>
-              {d.lastname}, {d.name}
-            </option>
-          ))}
-        </Select>
-      </div>
+      <TextInput
+        id="licensePlate"
+        labelText="Placa de camión"
+        placeholder="ABC-123"
+        value={data.licensePlate}
+        onChange={(e) => setData("licensePlate", e.target.value)}
+        errors={errors.licensePlate}
+        required
+      />
+      <SelectInput
+        id="zone_id"
+        labelText="Zona"
+        value={data.zone_id}
+        onChange={(e) => setData("zone_id", Number(e.target.value))}
+        placeholder="Seleccione una zona"
+        errors={errors.zone_id}
+        required
+      >
+        {zones.map((z) => (
+          <SelectInput.Item value={z.id} key={z.id}>
+            {z.name}
+          </SelectInput.Item>
+        ))}
+      </SelectInput>
+      <SelectInput
+        id="user_id"
+        labelText="Chofer"
+        value={data.user_id}
+        onChange={(e) => setData("user_id", Number(e.target.value))}
+        placeholder="Selecciona un usuario"
+        errors={errors.user_id}
+        required
+      >
+        {drivers.map((z) => (
+          <SelectInput.Item value={z.id} key={z.id}>
+            {z.name}
+          </SelectInput.Item>
+        ))}
+      </SelectInput>
+
       <div>
         <div className="mb-2 block">
           <Label value="Ruta" />

@@ -14,14 +14,15 @@ function ReportForm({ auth }: ReportFormProps) {
   const [isOpen, setOpen] = useState(false);
   const { data, setData, post, processing, errors, reset } = useForm({
     description: "",
-    photos: "",
+    photos: null,
     isImportant: false,
-    location: {},
+    location: null,
   });
   const { location, locationError } = useLocation();
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
+    console.log(data);
     post(route("reports.store"), {
       onSuccess() {
         reset();
@@ -69,22 +70,27 @@ function ReportForm({ auth }: ReportFormProps) {
                   labelText="Fotos"
                   multiple
                   accept="image/*"
-                  value={data.photos}
-                  onChange={(e) => setData("photos", e.target.value)}
+                  onChange={(e) => setData("photos", e.target.files)}
                   errors={errors.photos}
                   inline={false}
                 />
-                <div className="w-full flex justify-between items-center">
-                  <Button color="success" type="submit" disabled={processing}>
-                    Enviar reporte
-                  </Button>
-                  <div>
+                <div className="w-full flex flex-col sm:flex-row justify-between items-center">
+                  <div className="self-start sm:self-auto">
                     <ToggleSwitch
                       checked={data.isImportant}
                       label="Marcar como urgente"
                       onChange={(e) => setData("isImportant", e)}
+                      className="self-start"
                     />
                   </div>
+                  <Button
+                    color="success"
+                    type="submit"
+                    disabled={processing}
+                    className="self-end mt-3 sm:mt-0"
+                  >
+                    Enviar reporte
+                  </Button>
                 </div>
               </div>
             </form>

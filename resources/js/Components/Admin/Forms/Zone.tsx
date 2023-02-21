@@ -1,8 +1,9 @@
+import TextInput from "@/Components/Common/Forms/TextInput";
 import Area from "@/Components/Maps/Area";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import { useForm } from "@inertiajs/react";
-import { Button, Label, TextInput, ToggleSwitch } from "flowbite-react";
+import { Button, Label, ToggleSwitch } from "flowbite-react";
 import { FormEventHandler } from "react";
 
 interface ZoneFormProps {
@@ -45,19 +46,14 @@ function ZoneForm({ zone }: ZoneFormProps) {
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div>
-        <div className="mb-2 block">
-          <Label htmlFor="name" value="Nombre" />
-        </div>
-        <TextInput
-          id="name"
-          type="text"
-          placeholder="Zona norte"
-          required={true}
-          value={data.name}
-          onChange={(e) => setData("name", e.target.value)}
-        />
-      </div>
+      <TextInput
+        id="name"
+        labelText="Nombre"
+        placeholder="Zona norte"
+        value={data.name}
+        onChange={(e) => setData("name", e.target.value)}
+        required
+      />
       <div>
         <div className="mb-2 block">
           <Label value="Área" />

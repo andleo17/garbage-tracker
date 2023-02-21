@@ -1,25 +1,24 @@
+import Label from "@/Components/Common/Forms/Label";
+import SelectInput from "@/Components/Common/Forms/SelectInput";
+import TextAreaInput from "@/Components/Common/Forms/TextAreaInput";
+import TextInput from "@/Components/Common/Forms/TextInput";
+import Modal from "@/Components/Common/Modal";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Marker from "@/Components/Maps/Marker";
 import { useForm } from "@inertiajs/react";
-import { Button, Label, Modal, Select, TextInput } from "flowbite-react";
+import { Button } from "flowbite-react";
 import { FormEventHandler, useRef, useState } from "react";
 
 interface ReportFormProps {
   report: any;
 }
 
-const ReportState: Record<string, string> = {
-  Pending: "gray",
-  Accepted: "success",
-  Rejected: "failure",
-};
-
 function ReportForm({ report }: ReportFormProps) {
-  const { data, setData, processing, errors, put } = useForm({
+  const { data, setData, processing, put } = useForm({
     state: report.state || "Pending",
   });
   const [modalOpen, setModalOpen] = useState(false);
-  const imageRef = useRef<HTMLImageElement>();
+  const [srcImg, setSrcImg] = useState("");
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
@@ -29,48 +28,29 @@ function ReportForm({ report }: ReportFormProps) {
   return (
     <>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        <div>
-          <div className="mb-2 block">
-            <Label value="Ciudadano" htmlFor="citizen" />
-          </div>
-          <TextInput
-            id="citizen"
-            type="text"
-            value={report.user.fullname}
-            readOnly
-          />
-        </div>
-        <div>
-          <div className="mb-2 block">
-            <Label
-              value="Descripción"
-              htmlFor="description"
-              color={report.is_important ? "failure" : "gray"}
-            />
-          </div>
-          <textarea
-            id="description"
-            className="block w-full border-2 bg-gray-50 border-red-300 text-gray-900 focus:border-red-500 focus:ring-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-red-500 dark:focus:ring-red-500 rounded-lg p-2.5 text-sm"
-            value={report.description}
-            readOnly
-          />
-        </div>
-        <div>
-          <div className="mb-2 block">
-            <Label htmlFor="state" value="Estado" />
-          </div>
-          <Select
-            id="state"
-            value={data.state}
-            onChange={(e) => setData("state", e.target.value)}
-            color={ReportState[data.state]}
-            required
-          >
-            <option value="Pending">Pendiente</option>
-            <option value="Accepted">Atendido</option>
-            <option value="Rejected">Rechazado</option>
-          </Select>
-        </div>
+        <TextInput
+          id="citizen"
+          labelText="Ciudadano"
+          value={report.user.fullname}
+          readOnly
+        />
+        <TextAreaInput
+          id="description"
+          labelText="Descripción"
+          value={report.description}
+          readOnly
+        />
+        <SelectInput
+          id="state"
+          labelText="Estado"
+          value={data.state}
+          onChange={(e) => setData("state", e.target.value)}
+          required
+        >
+          <SelectInput.Item value="Pending">Pendiente</SelectInput.Item>
+          <SelectInput.Item value="Accepted">Atendido</SelectInput.Item>
+          <SelectInput.Item value="Rejected">Rechazado</SelectInput.Item>
+        </SelectInput>
         {report.image_paths && (
           <div>
             <div className="mb-2 block">
@@ -82,11 +62,10 @@ function ReportForm({ report }: ReportFormProps) {
                   src={"/" + i}
                   alt={i}
                   key={i}
-                  data-modal-target="image-modal"
-                  data-modal-show="image-modal"
                   className="w-full sm:w-80 object-cover cursor-pointer"
                   onClick={() => {
-                    imageRef.current.src = "/" + i;
+                    setModalOpen(true);
+                    setSrcImg("/" + i);
                   }}
                 />
               ))}
@@ -95,14 +74,14 @@ function ReportForm({ report }: ReportFormProps) {
         )}
         <div>
           <div className="mb-2 block">
-            <Label value="Ubicación" />
+            <Label htmlFor={null} value="Ubicación" />
           </div>
           <MapWrapper>
             <Map
               zoom={15}
               center={{ lat: report.location.lat, lng: report.location.lng }}
               mapTypeControl={false}
-              className="h-[500px]"
+              className="h-[450px]"
               streetViewControl={true}
             >
               <Marker position={report.location} />
@@ -113,14 +92,11 @@ function ReportForm({ report }: ReportFormProps) {
           Guardar
         </Button>
       </form>
-      <Modal show={modalOpen} size="7xl" id="image-modal">
-        <Modal.Body>
-          <img ref={imageRef} alt="Zoomed image" className="w-full h-full" />
-        </Modal.Body>
+      <Modal show={modalOpen} onClose={() => setModalOpen(false)}>
+        <img src={srcImg} alt="Zoomed image" className="w-full h-full" />
       </Modal>
     </>
   );
 }
 
 export default ReportForm;
-
