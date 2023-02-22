@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -41,7 +42,12 @@ class LoginRequest extends FormRequest
   {
     $this->ensureIsNotRateLimited();
 
-    if (!Auth::attempt($this->only('dni', 'password'), $this->boolean('remember'))) {
+    if (!Auth::attemptWhen($this->only('dni', 'password'), function (User $user) {
+      if ($user->isBanned())
+        throw ValidationException::withMessages(['dni' => 'User is banned']);
+
+      return true;
+    }, $this->boolean('remember'))) {
       RateLimiter::hit($this->throttleKey());
 
       throw ValidationException::withMessages([
