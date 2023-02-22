@@ -29,7 +29,7 @@ class StoreTruckRequest extends FormRequest
       'route' => 'array|required',
       'state' => 'boolean|required',
       'zone_id' => 'nullable|numeric',
-      'user_id' => 'nullable|numeric'
+      'user_id' => 'nullable|numeric|unique:trucks,user_id'
     ];
   }
 }
