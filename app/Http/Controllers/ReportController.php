@@ -55,7 +55,7 @@ class ReportController extends Controller
       $photos_paths = [];
       foreach ($request->file('photos') as $photo) {
         $path = $photo->store('images/reports');
-        array_push($photos_paths, $path);
+        array_push($photos_paths, str_replace('images', 'storage', $path));
       }
       $report->image_paths =  $photos_paths;
     }
