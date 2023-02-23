@@ -9,39 +9,35 @@ const Marker: React.FC<MarkerOptions> = (options) => {
   const [infoWindow, setInfoWindow] = useState<google.maps.InfoWindow>();
 
   useEffect(() => {
-    const newMarker = new google.maps.Marker(options);
-
-    let listener: google.maps.MapsEventListener;
-
-    if (options.displayHTML) {
-      const newInfowindow = new google.maps.InfoWindow({
-        content: options.displayHTML,
-      });
-
-      listener = newMarker?.addListener("click", () =>
-        newInfowindow?.open({ anchor: marker, map: options.map })
+    if (options.displayHTML)
+      setInfoWindow(
+        new google.maps.InfoWindow({
+          content: options.displayHTML,
+        })
       );
 
-      setInfoWindow(newInfowindow);
-    }
-
-    setMarker(newMarker);
+    setMarker(new google.maps.Marker(options));
 
     return () => {
       marker?.setMap(null);
-      if (options.displayHTML) {
-        infoWindow?.close();
-        google.maps.event.removeListener(listener);
-      }
+      if (options.displayHTML) infoWindow?.close();
     };
   }, []);
 
   useEffect(() => {
     marker?.setOptions(options);
+    let listener: google.maps.MapsEventListener;
 
     if (options.displayHTML) {
       infoWindow?.setOptions({ content: options.displayHTML });
+      listener = marker?.addListener("click", () =>
+        infoWindow?.open(options.map, marker)
+      );
     }
+
+    return () => {
+      google.maps.event.removeListener(listener);
+    };
   }, [options]);
 
   return null;
