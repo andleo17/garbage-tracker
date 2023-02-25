@@ -2,6 +2,7 @@ import NavLink from "../Common/NavLink";
 import Dropdown from "../Common/Dropdown";
 import DriverIcon from "@/Icons/DriverIcon";
 import AdminIcon from "@/Icons/AdminIcon";
+import UserIcon from "@/Icons/UserIcon";
 
 function Menu({ user }: any) {
   if (!user) return <NavLink href={route("login")}>Iniciar sesión</NavLink>;
@@ -30,6 +31,9 @@ function Menu({ user }: any) {
         </button>
       </Dropdown.Trigger>
       <Dropdown.Content>
+        <Dropdown.Link href={route("profile.edit")} icon={UserIcon}>
+          Perfil
+        </Dropdown.Link>
         {user.role !== "Citizen" && (
           <Dropdown.Link href={route("driver.location")} icon={DriverIcon}>
             Conductor

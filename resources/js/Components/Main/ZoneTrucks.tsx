@@ -3,6 +3,16 @@ import { Fragment, useContext, useEffect } from "react";
 import Marker from "../Maps/Marker";
 import Polyline from "../Maps/Polyline";
 import truckIcon from "@icons/truck-icon.svg";
+import { renderToStaticMarkup } from "react-dom/server";
+
+function TruckInfo({ truck }: any) {
+  return (
+    <p className="font-bold">
+      <span className="font-extrabold mr-2">Placa:</span>
+      {truck.licensePlate}
+    </p>
+  );
+}
 
 function ZoneTrucks({ map }: any) {
   const { currentZone, updateTruckLocation, trucks } =
@@ -32,7 +42,7 @@ function ZoneTrucks({ map }: any) {
               scaledSize: new google.maps.Size(35, 35),
             }}
             position={t.location}
-            displayHTML={t.licensePlate}
+            displayHTML={renderToStaticMarkup(<TruckInfo truck={t} />)}
             map={map}
           />
           <Polyline

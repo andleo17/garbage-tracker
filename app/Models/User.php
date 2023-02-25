@@ -73,4 +73,15 @@ class User extends Authenticatable
   {
     return $this->hasRole(UserRole::Admin->value);
   }
+
+  public function isBanned(): bool
+  {
+    return !$this->state;
+  }
+
+  public function ban()
+  {
+    $this->state = false;
+    $this->save();
+  }
 }

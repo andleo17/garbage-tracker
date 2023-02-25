@@ -1,5 +1,6 @@
 import SelectInput from "@/Components/Common/Forms/SelectInput";
 import TextInput from "@/Components/Common/Forms/TextInput";
+import Area from "@/Components/Maps/Area";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Polyline from "@/Components/Maps/Polyline";
@@ -113,6 +114,7 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
             mapTypeControl={false}
             className="h-[500px]"
           >
+            <Area paths={zones.find((z) => z.id === data.zone_id)?.area} />
             <DrawManager
               drawingControl={true}
               eventHandler={handlePolygonComplete}

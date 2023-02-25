@@ -24,7 +24,11 @@ class UpdateTruckRequest extends FormRequest
   public function rules()
   {
     return [
-      //
+      'licensePlate' => 'string|required',
+      'route' => 'array|required',
+      'state' => 'boolean|required',
+      'zone_id' => 'nullable|numeric',
+      'user_id' => 'nullable|numeric|unique:trucks,user_id'
     ];
   }
 }

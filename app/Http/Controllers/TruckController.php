@@ -47,8 +47,8 @@ class TruckController extends Controller
     $truck->state = $request->state;
     $truck->route = $request->route;
 
-    if ($request->user_id) $truck->user_id = $request->user_id;
-    if ($request->zone_id) $truck->zone_id = $request->zone_id;
+    $truck->user_id = $request->user_id;
+    $truck->zone_id = $request->zone_id;
 
     $truck->save();
 
@@ -90,8 +90,8 @@ class TruckController extends Controller
     $truck->state = $request->state;
     $truck->route = $request->route;
 
-    if ($request->user_id) $truck->user_id = $request->user_id;
-    if ($request->zone_id) $truck->zone_id = $request->zone_id;
+    $truck->user_id = $request->user_id;
+    $truck->zone_id = $request->zone_id;
 
     $truck->save();
 

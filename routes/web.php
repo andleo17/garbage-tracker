@@ -35,9 +35,12 @@ Route::get('/dashboard', function () {
   return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')
-  ->post('/reports', [ReportController::class, 'store'])
-  ->name('reports.store');
+Route::middleware('auth')->group(function () {
+  Route::post('/reports', [ReportController::class, 'store'])->name('reports.store');
+  Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+  Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+  Route::delete('profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 Route::middleware(['auth', 'access:Driver'])->group(function () {
   Route::get('driver', [DriverController::class, 'index'])->name('driver.location');
