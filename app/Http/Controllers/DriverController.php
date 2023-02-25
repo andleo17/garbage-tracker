@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\TruckLocationChange;
 use App\Models\Truck;
+use App\Utils\Geometry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -36,7 +37,7 @@ class DriverController extends Controller
 
   public function updatePosition(Request $request, Truck $truck)
   {
-    $truck->location = $request->location;
+    $truck->location = Geometry::toPoint($request->location);
     $truck->save();
 
     broadcast(new TruckLocationChange($truck));

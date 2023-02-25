@@ -4,6 +4,7 @@ import Area from "@/Components/Maps/Area";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Polyline from "@/Components/Maps/Polyline";
+import { lineStringtoJson, polygonToJson } from "@/Utils/Geometry";
 import { useForm } from "@inertiajs/react";
 import { Button, Label, ToggleSwitch } from "flowbite-react";
 import { FormEventHandler } from "react";
@@ -17,7 +18,7 @@ interface TruckProps {
 function TruckForm({ truck, zones, drivers }: TruckProps) {
   const { data, setData, post, processing, errors, put, transform } = useForm({
     licensePlate: truck?.licensePlate || "",
-    route: truck?.route || [],
+    route: lineStringtoJson(truck?.route) || [],
     state: truck?.state || true,
     zone_id: truck?.zone_id || -1,
     user_id: truck?.user_id || -1,
@@ -114,7 +115,11 @@ function TruckForm({ truck, zones, drivers }: TruckProps) {
             mapTypeControl={false}
             className="h-[500px]"
           >
-            <Area paths={zones.find((z) => z.id === data.zone_id)?.area} />
+            <Area
+              paths={polygonToJson(
+                zones.find((z) => z.id === data.zone_id)?.area
+              )}
+            />
             <DrawManager
               drawingControl={true}
               eventHandler={handlePolygonComplete}

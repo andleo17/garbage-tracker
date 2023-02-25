@@ -10,7 +10,6 @@ import {
 } from "react";
 
 import { Wrapper } from "@googlemaps/react-wrapper";
-import { WrapperProps } from "@googlemaps/react-wrapper";
 
 interface MapProps extends google.maps.MapOptions {
   className?: string;
@@ -31,6 +30,10 @@ export default function Map({
       setMap(new window.google.maps.Map(mapRef.current, options));
     }
   }, [mapRef, map]);
+
+  useEffect(() => {
+    if (map) map.setOptions(options);
+  }, [options]);
 
   return (
     <>

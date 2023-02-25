@@ -2,6 +2,7 @@ import TextInput from "@/Components/Common/Forms/TextInput";
 import Area from "@/Components/Maps/Area";
 import DrawManager, { OverlayType } from "@/Components/Maps/DrawManager";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
+import { polygonToJson } from "@/Utils/Geometry";
 import { useForm } from "@inertiajs/react";
 import { Button, Label, ToggleSwitch } from "flowbite-react";
 import { FormEventHandler } from "react";
@@ -13,7 +14,7 @@ interface ZoneFormProps {
 function ZoneForm({ zone }: ZoneFormProps) {
   const { data, setData, post, processing, errors, put } = useForm({
     name: zone?.name || "",
-    area: zone?.area || [],
+    area: polygonToJson(zone?.area) || [],
     state: zone?.state || true,
   });
 

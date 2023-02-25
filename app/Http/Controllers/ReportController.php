@@ -6,8 +6,9 @@ use App\Casts\TimeAgo;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Requests\UpdateReportRequest;
 use App\Models\Report;
-use Grimzy\LaravelMysqlSpatial\Types\Point;
+use App\Utils\Geometry;
 use Inertia\Inertia;
+use MatanYadaev\EloquentSpatial\Objects\Point;
 
 class ReportController extends Controller
 {
@@ -46,7 +47,7 @@ class ReportController extends Controller
   {
     $report = new Report();
 
-    $report->location = $request->location;
+    $report->location = Geometry::toPoint($request->location);
     $report->description = $request->description;
     $report->is_important = $request->isImportant;
     $report->user_id = $request->user()->id;

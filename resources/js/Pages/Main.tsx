@@ -4,11 +4,19 @@ import ZoneArea from "@/Components/Main/ZoneArea";
 import ZonePicker from "@/Components/Main/ZonePicker";
 import ZoneTrucks from "@/Components/Main/ZoneTrucks";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
+import useLocation from "@/Hooks/UseLocation";
 import { ZonePickerProvider } from "@/Hooks/UseZonePicker";
 import AppLayout from "@/Layouts/AppLayout";
 import { Head } from "@inertiajs/react";
 
+function getDefaultLocation() {
+  const location: string = import.meta.env.VITE_DEFAULT_LOCATION;
+  const coordinates = location.split(",");
+  return { lat: Number(coordinates[0]), lng: Number(coordinates[1]) };
+}
+
 export default function Main(props: any) {
+  const { location } = useLocation();
   return (
     <ZonePickerProvider zones={props.zones}>
       <AppLayout auth={props.auth}>
@@ -20,7 +28,11 @@ export default function Main(props: any) {
         <MapWrapper>
           <Map
             zoom={15}
-            center={{ lat: -6.760066320973773, lng: -79.83479314628848 }}
+            center={
+              location
+                ? { lat: location.latitude, lng: location.longitude }
+                : getDefaultLocation()
+            }
             streetViewControl={false}
             mapTypeControl={false}
           >

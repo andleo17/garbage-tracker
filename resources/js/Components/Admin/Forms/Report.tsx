@@ -5,9 +5,10 @@ import TextInput from "@/Components/Common/Forms/TextInput";
 import Modal from "@/Components/Common/Modal";
 import Map, { MapWrapper } from "@/Components/Maps/Map";
 import Marker from "@/Components/Maps/Marker";
+import { pointToJson } from "@/Utils/Geometry";
 import { useForm } from "@inertiajs/react";
 import { Button } from "flowbite-react";
-import { FormEventHandler, useRef, useState } from "react";
+import { FormEventHandler, useState } from "react";
 
 interface ReportFormProps {
   report: any;
@@ -79,12 +80,12 @@ function ReportForm({ report }: ReportFormProps) {
           <MapWrapper>
             <Map
               zoom={15}
-              center={{ lat: report.location.lat, lng: report.location.lng }}
+              center={pointToJson(report.location)}
               mapTypeControl={false}
               className="h-[450px]"
               streetViewControl={true}
             >
-              <Marker position={report.location} />
+              <Marker position={pointToJson(report.location)} />
             </Map>
           </MapWrapper>
         </div>

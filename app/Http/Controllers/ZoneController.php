@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreZoneRequest;
 use App\Http\Requests\UpdateZoneRequest;
 use App\Models\Zone;
+use App\Utils\Geometry;
 use Grimzy\LaravelMysqlSpatial\Types\LineString;
 use Grimzy\LaravelMysqlSpatial\Types\Point;
 use Grimzy\LaravelMysqlSpatial\Types\Polygon;
@@ -44,7 +45,7 @@ class ZoneController extends Controller
 
     $zone->name = $request->name;
     $zone->state = $request->state;
-    $zone->area = $request->area;
+    $zone->area = Geometry::toPolygon($request->area);
 
     $zone->save();
 
@@ -84,7 +85,7 @@ class ZoneController extends Controller
   {
     $zone->name = $request->name;
     $zone->state = $request->state;
-    $zone->area = $request->area;
+    $zone->area = Geometry::toPolygon($request->area);
 
     $zone->save();
 

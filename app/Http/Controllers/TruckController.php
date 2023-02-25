@@ -7,8 +7,7 @@ use App\Http\Requests\UpdateTruckRequest;
 use App\Models\Truck;
 use App\Models\User;
 use App\Models\Zone;
-use Grimzy\LaravelMysqlSpatial\Types\LineString;
-use Grimzy\LaravelMysqlSpatial\Types\Point;
+use App\Utils\Geometry;
 use Inertia\Inertia;
 
 class TruckController extends Controller
@@ -45,7 +44,7 @@ class TruckController extends Controller
 
     $truck->licensePlate = $request->licensePlate;
     $truck->state = $request->state;
-    $truck->route = $request->route;
+    $truck->route = Geometry::toLineString($request->route);
 
     $truck->user_id = $request->user_id;
     $truck->zone_id = $request->zone_id;
@@ -88,7 +87,7 @@ class TruckController extends Controller
   {
     $truck->licensePlate = $request->licensePlate;
     $truck->state = $request->state;
-    $truck->route = $request->route;
+    $truck->route = Geometry::toLineString($request->route);
 
     $truck->user_id = $request->user_id;
     $truck->zone_id = $request->zone_id;

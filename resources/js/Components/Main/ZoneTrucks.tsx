@@ -4,6 +4,7 @@ import Marker from "../Maps/Marker";
 import Polyline from "../Maps/Polyline";
 import truckIcon from "@icons/truck-icon.svg";
 import { renderToStaticMarkup } from "react-dom/server";
+import { lineStringtoJson, pointToJson } from "@/Utils/Geometry";
 
 function TruckInfo({ truck }: any) {
   return (
@@ -41,12 +42,12 @@ function ZoneTrucks({ map }: any) {
               scale: 0.5,
               scaledSize: new google.maps.Size(35, 35),
             }}
-            position={t.location}
+            position={pointToJson(t.location)}
             displayHTML={renderToStaticMarkup(<TruckInfo truck={t} />)}
             map={map}
           />
           <Polyline
-            path={t.route}
+            path={lineStringtoJson(t.route)}
             map={map}
             strokeColor={"#add8ff"}
             strokeWeight={6}
