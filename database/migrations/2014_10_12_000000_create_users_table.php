@@ -19,10 +19,10 @@ return new class extends Migration
       $table->string('name');
       $table->string('lastname');
       $table->string('email')->unique();
-      $table->boolean('state')->default(true);
       $table->timestamp('email_verified_at')->nullable();
       $table->string('password');
       $table->enum('role', ['Citizen', 'Driver', 'Admin'])->default('Citizen');
+      $table->softDeletes();
       $table->rememberToken();
       $table->timestamps();
     });

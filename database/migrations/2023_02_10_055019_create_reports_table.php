@@ -15,14 +15,14 @@ return new class extends Migration
   {
     Schema::create('reports', function (Blueprint $table) {
       $table->id();
-      $table->point('location');
       $table->text('description');
-      $table->json('image_paths')->nullable();
-      $table->boolean('is_important')->default(false);
+      $table->point('location');
+      $table->json('images')->nullable();
+      $table->boolean('emergency')->default(false);
       $table->enum('state', ['Pending', 'Accepted', 'Rejected'])->default('Pending');
       $table->timestamps();
-      $table->softDeletes();
       $table->foreignId('user_id')->constrained();
+      $table->foreignId('report_category_id')->nullable()->constrained();
     });
   }
 
